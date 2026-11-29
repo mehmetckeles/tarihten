@@ -115,7 +115,7 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radiu
  <p class="bottom">Kazı sürüyor. Yeni katmanlar açıldıkça burada.</p>
 
  <footer>
-  <span>Anlatı: Jessica · Yazı ve kurgu: Mehmet Cihat Keleş</span>
+  <span>Yazı ve kurgu: Mehmet Cihat Keleş · Seslendirme: ElevenLabs</span>
   <a href="https://mehmetcihatkeles.com/tarihten/">Okumayı seçenler için yazılar</a>
  </footer>
 </div>
@@ -124,8 +124,8 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radiu
  <div class="in">
   <button class="big" id="pp" aria-label="Oynat"></button>
   <div class="info">
-   <b id="nowt">Bölüm 5 · Boynunda Fıçı Olmayan Köpek</b>
-   <div class="tl"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="448" step="1" value="0" aria-label="Konum"><span id="dur">7:28</span></div>
+   <b id="nowt">Bölüm 6 · Köpek Şogun</b>
+   <div class="tl"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="431" step="1" value="0" aria-label="Konum"><span id="dur">7:11</span></div>
   </div>
   <div class="skips">
    <button class="skip back" id="b15" aria-label="15 saniye geri">−15</button>
@@ -144,9 +144,9 @@ const EP=[
  {n:4,era:"1912",t:"Kızaktaki Son Köpek",p:"Antarktika",d:"Buzun ortasında bir yarık, altı köpek ve üsse dönmeye çalışan iki adam. Kızağı en son Ginger çekti. Uzun anlatı, dört sahne.",c:"#2c261f",src:"audio/04-kizaktaki-son-kopek.mp3",len:"8:07"},
  {n:2,era:"1910",t:"Hayırsızada'ya Giden Mavnalar",p:"İstanbul, Marmara",d:"Şehrin sokak köpekleri toplanır, mavnalara bindirilir ve Marmara'da çıplak bir kayaya bırakılır. Şehir bunu duyar; mavnalar yine de geri dönmez.",c:"#35291d",src:"audio/02-hayirsizada.mp3",len:"2:50"},
  {n:5,era:"1800'ler",t:"Boynunda Fıçı Olmayan Köpek",p:"İsviçre Alpleri",d:"Büyük Saint Bernard Geçidi'nde on iki yıl çalışan Barry, emekli olup yatağında öldü. Ölümünden sonra ona bir kahraman ölümü, bir fıçı ve yeni bir beden verildi. Uzun anlatı, dört sahne.",c:"#29221a",src:"audio/05-barry.mp3",len:"7:28"},
- {n:8,era:"1680'ler",t:"Köpek Şogun",p:"Japonya",d:"Köpekleri koruyan yasalarıyla başkenti sarsan, merhametini bir yönetime çeviren hükümdar.",c:"#30231a"},
+ {n:6,era:"1680'ler",t:"Köpek Şogun",p:"Japonya, Edo",d:"Tsunayoshi köpeğe merhameti emirle dayattı; Nakano'da seksen bin köpek pirinç yerken kuzeyde kıtlık vardı. Bir hükümdarın en çok alay edilen yasaları ve geride bıraktığı soru. Uzun anlatı, dört sahne.",c:"#30231a",src:"audio/06-kopek-sogun.mp3",len:"7:11"},
  {n:3,era:"1200'ler",t:"Aziz İlan Edilen Tazı",p:"Fransa, Lyon yakınları",d:"Köylülerin hasta bebeklerini götürdüğü bir aziz var: Guinefort. Kilisenin listelerinde yok, çünkü o bir tazı. Onu yasaklamaya gelen rahip, adını yaşatan kişi olur.",c:"#231c15",src:"audio/03-guinefort.mp3",len:"3:07"},
- {n:6,era:"Efsane",t:"Pazarlığa Gelmeyen Dişi Köpek",p:"Hindistan, Rigveda",d:"Tanrıların köpeği Saramā, çalınan inekleri arar; onu satın almaya çalışanlara boyun eğmez.",c:"#1f1812"},
+ {n:8,era:"Efsane",t:"Pazarlığa Gelmeyen Dişi Köpek",p:"Hindistan, Rigveda",d:"Tanrıların köpeği Saramā, çalınan inekleri arar; onu satın almaya çalışanlara boyun eğmez.",c:"#1f1812"},
  {n:1,era:"14 bin yıl önce",t:"Hasta Yavru",p:"Almanya, Ren kıyısı",d:"Buzul çağından kalma bir mezar ve hasta bir yavru. Birileri ona haftalarca baktı; karşılığında hiçbir şey beklemeden.",c:"#16110c",src:"audio/01-hasta-yavru.mp3",len:"2:59"}
 ];
 const LATEST=Math.max(...EP.filter(e=>e.src).map(e=>e.n));
