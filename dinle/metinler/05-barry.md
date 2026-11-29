@@ -13,7 +13,7 @@ Alplerin ortasında, iki bin beş yüz metreye yakın yükseklikte bir geçittey
 Geçidin en yüksek noktasında taştan bir yapı var. Yedi yüz yılı aşkın süredir orada duran bir misafirhane. Onu işleten rahiplerin işi basit ve ağır: Gelen yolcuya yer, yemek ve ateş vermek. Gelemeyeni de aramak.
 O mayıs, geçitten bir ordu geçiyor. Napoleon Bonaparte, kırk bin askeriyle İtalya'ya inmek için Alpleri aşıyor. Askerler, toplar, katırlar; karın içinde günlerce süren bir yürüyüş. Rahipler, misafirhanenin önünden geçen bu kalabalığa her gün yüzlerce kap yemek dağıtıyor.
 Misafirhanenin bir avlusu daha var. Orada iri, kısa tüylü köpekler yaşıyor. Aşağıdaki Valais vadisinin çiftliklerinden gelmiş, yüz yılı aşkın süredir burada yetiştirilen köpekler. Henüz bir ırk adları yok. Rahipler onlara sadece köpek diyor.
-Ve o yıl, bu köpeklerin arasında bir yavru doğuyor. Adı Barry.
+[long pause] Ve o yıl, bu köpeklerin arasında bir yavru doğuyor. [short pause] Adı… Barry.
 
 ## Sahne 2
 Barry on iki yıl boyunca geçitte çalışıyor.
@@ -21,7 +21,7 @@ Onun işini gözümüzde canlandırmak için önce bir resmi unutmamız gerekiyo
 Fırtına çıktığında rahipler yola iniyor; köpekler önlerinde. İri gövdeleriyle karda iz açıyorlar ki arkadan gelenler batmasın. Burunlarıyla, kar altında kalmış birinin kokusunu rahiplerden çok önce alıyorlar. Sisin içinde yolu çoğu zaman insanlardan daha iyi buluyorlar. Kurtarma, insanla köpeğin birlikte yaptığı bir iş. Bir ekip işi.
 Barry'nin bu işte ötekilerden iyi olduğu anlatılıyor. On iki yılda kırk kişinin hayatını kurtardığı söyleniyor. Bu sayı bir sicilden değil, misafirhanenin kendi hafızasından geliyor. Kesin mi, bilmiyoruz. Ama Barry'nin adının, o daha hayattayken vadilere yayıldığını biliyoruz.
 Hikâyelerden biri özellikle dilden dile dolaşıyor. Barry'nin bir gün karların içinde, donmak üzere olan bir çocuk bulduğu anlatılıyor. Çocuğun onun sırtına tutunduğu ve Barry'nin onu misafirhaneye kadar taşıdığı.
-Güzel bir hikâye. Belki doğru. Belki de doğru olması istenen bir şey.
+[long pause] Güzel bir hikâye. [short pause] Belki doğru. [short pause] Belki de… doğru olması istenen bir şey.
 
 ## Sahne 3
 Bin sekiz yüz on iki. Barry artık yaşlı. Karda eskisi kadar uzun yürüyemiyor.
@@ -30,7 +30,7 @@ Hikâye burada bitebilirdi. Ama bitmiyor. Barry öldükten sonra, ondan bambaşk
 Önce ölümü değişiyor. Anlatılmaya başlanan hikâyeye göre Barry, kurtarmaya çalıştığı bir askerin elinde ölmüştü. Adam karların içinde iri bir hayvan görmüş, onu kurt sanmış ve süngüsünü saplamıştı. Bern'deki müzenin uzmanları bu hikâyenin neden tuttuğunu tek bir cümleyle açıklıyor: Bir aziz yatağında ölemez.
 Paris'in kenarında, köpekler için açılmış eski bir mezarlığın girişinde bugün hâlâ Barry'nin bir anıtı duruyor. Barry orada gömülü değil. Ama anıtta onun kırk kişiyi kurtardığı yazıyor. Ve kırk birincinin onu öldürdüğü.
 Sonra boynuna bir fıçı asılıyor. Bin sekiz yüz yirmide, henüz on sekiz yaşında bir İngiliz ressam, Edwin Landseer, Alplerde karda kalmış bir yolcuyu ve ona yetişen iri köpekleri resmediyor. Köpeklerden birinin boynunda küçük bir fıçı var. İçinde brendi olduğu söyleniyor. Tablo çok seviliyor. Fıçı da köpeğin bir parçası oluyor.
-Oysa geçitte böyle bir şey yoktu. Olsa da işe yaramazdı. Alkol, donmak üzere olan birini ısıtmaz. Damarları açar, insana sıcaklık hissi verir, ama vücudun derinindeki ısıyı daha hızlı dışarı kaçırır. O fıçı kimseyi kurtarmazdı. Öldürebilirdi.
+Oysa geçitte böyle bir şey yoktu. Olsa da işe yaramazdı. Alkol, donmak üzere olan birini ısıtmaz. Damarları açar, insana sıcaklık hissi verir, ama vücudun derinindeki ısıyı daha hızlı dışarı kaçırır. [long pause] O fıçı kimseyi kurtarmazdı. [short pause] Öldürebilirdi.
 
 ## Sahne 4
 Barry'nin bedeni de değişiyor.
@@ -48,5 +48,8 @@ Târihten Köpekler'in bu bölümü burada bitiyor.
 Barry'nin kürkü hâlâ Bern'de, bir vitrinin içinde duruyor. Biz de ona bir kez, fıçısız haliyle bakmaya çalıştık.
 Bir sonraki kazıda, başka bir köpeğin izinde buluşmak üzere.
 
-## Düzeltilecekler
+## Notlar
+- 29 Kasım: Sahne 1–3 kapanışları yukarıdaki etiketlerle yeniden üretilip yerine kondu.
+
+## Eski düzeltme notları
 - Sahne sonları kapanış tonuna çevrilecek (özellikle Sahne 2 ve 3 sonu).

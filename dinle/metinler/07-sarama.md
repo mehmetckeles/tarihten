@@ -16,7 +16,7 @@ Rigveda'nın dünyasında zenginliğin adı inek. Süt, yağ, ateşe sunulan ada
 Efsaneye göre Paṇiler tanrıların ineklerini çalıyor. Onları uzaklara, Rasā denen büyük bir ırmağın ötesine, kayaların içindeki bir sığınağa kapatıyor.
 Tanrıların kralı İndra, inekleri bulmak için birini gönderecek. Ama bir ordu değil, bir savaşçı da değil.
 
-Ve bu iş için seçtiği, ırmağın öbür yakasına kadar izi takip edebilecek olan haberci, Saramā adında bir dişi köpek oluyor.
+[long pause] Ve bu iş için seçtiği, ırmağın öbür yakasına kadar izi takip edebilecek olan haberci, [short pause] Saramā adında… bir dişi köpek oluyor.
 
 ## Sahne 2
 Saramā Rasā'nın sularını geçiyor ve Paṇilerin kapısına varıyor. Rigveda'nın onuncu kitabında bu karşılaşmayı anlatan bir ilahi var. Neredeyse tamamı bir konuşma.
@@ -28,7 +28,7 @@ Sonra Paṇiler tonlarını değiştiriyor. Artık silahtan değil, tekliften s�
 Bu, ilahinin en önemli anı. Saramā'ya bir kemik değil, bir aile ve bir pay öneriliyor.
 Saramā'nın cevabı: Ben kardeşlik nedir, kız kardeşlik nedir bilmem. Onları İndra bilir. Buradan uzaklaşın Paṇiler, çok uzağa gidin.
 
-İlahi burada sona eriyor. Ne bir savaşı anlatıyor ne de bir zaferi; üç bin yıl boyunca sakladığı şey, yalnızca bir teklif ve ona verilmiş bir cevap.
+[long pause] İlahi burada sona eriyor. [short pause] Ne bir savaşı anlatıyor ne de bir zaferi; üç bin yıl boyunca sakladığı şey, [short pause] yalnızca bir teklif… ve ona verilmiş bir cevap.
 
 ## Sahne 3
 Ama bu ilahiye dikkatle bakınca şaşırtıcı bir şey çıkıyor ortaya. Rigveda, Saramā'ya hiçbir yerde açıkça köpek demiyor.
@@ -37,7 +37,7 @@ Rigveda'da başka bir iz daha var. Ölüler tanrısı Yama'nın, ölülerin yolu
 Hikâye anlatıldıkça değişiyor da. On dördüncü yüzyılda yaşamış bir yorumcu, Sāyaṇa, Saramā'nın yola çıkmadan önce İndra'yla pazarlık ettiğini yazıyor: Yavrularına süt ve yiyecek verilecekse gidecek.
 Bir başka metne, Bṛhaddevatā'ya göre ise Saramā, Paṇilerin ikram ettiği sütü içiyor ve İndra'ya inekleri görmediğini söylüyor. İndra onu tekmeliyor. Saramā içtiği sütü kusuyor, İndra da izi oradan bulup Paṇilere ulaşıyor.
 
-Böylece aynı köpek, yüzyıllar içinde üç ayrı biçimde anlatılmış oluyor: teklifi geri çeviren bir haberci, yavruları için pazarlık eden bir anne ve bir tas süte kanan bir köpek.
+[long pause] Böylece aynı köpek, yüzyıllar içinde üç ayrı biçimde anlatılmış oluyor: [short pause] teklifi geri çeviren bir haberci, [short pause] yavruları için pazarlık eden bir anne [short pause] ve bir tas süte kanan… bir köpek.
 
 ## Sahne 4
 Saramā bir kez daha, Hindistan'ın büyük destanı Mahābhārata'nın en başında karşımıza çıkıyor.

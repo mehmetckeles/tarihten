@@ -13,7 +13,7 @@ Dünyanın en güneyindeki kıtadayız; Avustralya'nın tam altında, haritalar�
 Kulübede on sekiz adam bir kış geçirdi. Bir de köpekler. Grönland'dan getirilmiş kızak köpekleri. Gemi Londra'dan ayrıldığı gece güvertede uluyorlardı. Yolda bir kısmı hastalıktan öldü, bir kısmını dalgalar aldı. Kalanlara adlar verildi: Basilisk, Pavlova, George, Johnson, Mary, Haldane. Ve Ginger.
 Köpeklere iki adam bakıyor. Biri İngiliz bir subay, Belgrave Ninnis. Öteki İsviçreli bir hukukçu, kayakçı ve dağcı, Xavier Mertz. İkisi de köpek uzmanı değil. Ama kış boyunca koşum diktiler, köpekleri kızağa alıştırdılar, uzun gecelerde onlarla birlikte bekleştiler.
 On kasımda, seferin lideri Douglas Mawson'la birlikte doğuya doğru yola çıkıyorlar. Üç adam, iki kızak, bir düzineden fazla köpek. Amaç, kimsenin görmediği bir kıyıyı haritaya geçirmek.
-Plan başından beri açık ve sert: Gücü tükenen köpek öldürülecek, eti diğerlerine yedirilecek. Kutup yolculuklarında herkesin bildiği, kimsenin yüksek sesle söylemediği bir hesap bu.
+[long pause] [low, slow voice, bringing the story to a close] Plan başından beri açık ve sert: [short pause] Gücü tükenen köpek öldürülecek, eti diğerlerine yedirilecek. [short pause] Kutup yolculuklarında herkesin bildiği, kimsenin yüksek sesle söylemediği bir hesap… bu.
 
 ## Sahne 2
 Beş hafta boyunca iyi gidiyorlar. İki büyük buzulu aşıyorlar, beş yüz kilometreye yakın yol yapıyorlar.
@@ -24,7 +24,7 @@ Geri koşuyorlar. Karın içinde üç metreyi aşkın genişlikte bir delik aç�
 Kenara uzanıp aşağıya sesleniyorlar. Elli metre kadar aşağıda, bir çıkıntının üstünde iki köpek görüyorlar. Biri ölü. Biri yaralı, inliyor. Ninnis yok. Ne sesi var, ne izi. İpleri o derinliğe inmeye yetmiyor. Saatlerce sesleniyorlar.
 O gece Mertz günlüğüne yazıyor: Sevgili Ninnis öldü. Mawson'la birbirimize tutunmak zorundayız.
 Ellerinde kalan şu: birkaç haftalık insan yiyeceği. Köpek yemi hiç yok. Çadır yok, yedek bir çadır bezi var. Üs beş yüz kilometre uzakta. Ve altı köpek, en zayıfları: George, Johnson, Mary, Haldane, Pavlova, Ginger.
-O gece iki adam köpeklere ellerinde ne varsa atıyor. Eski kürk eldivenler, deri kayışlar, botlar. Köpekler hepsini yiyor.
+[long pause] [low, slow voice, bringing the story to a close] O gece iki adam köpeklere ellerinde ne varsa atıyor. Eski kürk eldivenler, deri kayışlar, botlar. [short pause] Köpekler… hepsini yiyor.
 
 ## Sahne 3
 Ertesi gün George'u vuruyorlar.
@@ -36,7 +36,7 @@ Noel gecesi, saat birde, Mawson Mertz'i uyandırıp bayramını kutluyor. Mertz 
 Artık kızağı çekebilen tek köpek Ginger. Mawson'ın en sevdiği köpek. Ginger yirmi sekiz aralığa kadar dayanıyor.
 Sonra kızağı iki adam kendisi çekiyor.
 Yılın ilk günlerinde Mertz'in midesi bozuluyor. Ateşleniyor, güçten düşüyor. Sonra nöbetler başlıyor. Sayıklıyor, çırpınıyor. Mawson, çadıra zarar vermesin diye onun göğsüne oturup kollarını tutmak zorunda kalıyor.
-Sekiz ocak gecesi, saat iki sularında, Xavier Mertz ölüyor.
+[long pause] [low, slow voice, bringing the story to a close] Sekiz ocak gecesi, saat iki sularında, [short pause] Xavier Mertz… ölüyor.
 
 ## Sahne 4
 Mawson şimdi tek başına. Üsse daha yüz altmış kilometre var.
@@ -56,5 +56,8 @@ Târihten Köpekler'in bu bölümü burada bitiyor.
 Ginger'ın ve Pavlova'nın adları artık bir haritada duruyor. Bizim işimiz de bu: unutulmuş bir adı yeniden yazmak.
 Bir sonraki kazıda, başka bir köpeğin izinde buluşmak üzere.
 
-## Düzeltilecekler
+## Notlar
+- 29 Kasım: Sahne 1–3 kapanışları yukarıdaki etiketlerle yeniden üretilip yerine kondu.
+
+## Eski düzeltme notları
 - Sahne sonları kapanış tonuna çevrilecek (bkz. Çalışma Merkezi).
