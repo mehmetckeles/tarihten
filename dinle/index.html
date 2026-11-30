@@ -293,6 +293,23 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 .prep .go2 i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(20,24,15,.15)}
 .prep .go2 svg{width:12px;height:12px}
 
+
+/* ---- dinleme oturumu ---- */
+.sess .sh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sess .k{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);font-weight:600}
+.sess .x2{background:none;border:0;color:var(--muted);font-family:var(--sans);font-size:14px;cursor:pointer;padding:8px 0}
+.sess .cd{font-family:var(--sans);font-size:40px;font-weight:600;letter-spacing:-.01em;color:#fff6e6;font-variant-numeric:tabular-nums;line-height:1.1;margin:4px 0 12px}
+.sess .cd small{font-size:16px;font-weight:500;color:var(--muted);margin-left:6px}
+.sess ol{list-style:none;margin:0;padding:0}
+.sess li{padding:10px 0;border-top:1px solid rgba(169,193,147,.25)}
+.sess li .r{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sess li b{font-weight:600;font-size:18px;color:#fff6e6}
+.sess li span.s{font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.sess li.on span.s{color:var(--sage);font-weight:600}
+.sess li.ok b{color:var(--muted)}
+.sess li .bar2{height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.sess li .bar2 span{display:block;height:100%;background:var(--sage)}
+.sess .end{font-size:19px;line-height:1.45;margin:6px 0 4px;color:#fff6e6}
 </style>
 </head>
 <body>
@@ -496,7 +513,7 @@ au.addEventListener('ended',()=>{
  if(!done.includes(curN)){done.push(curN);store.set('done',done)}
  store.set('pos',null);document.getElementById('resumeBox').hidden=true;
  if(queue.length){const n=queue.shift();saveQ();load(n,true,0);toast('Sıradaki başladı: '+byN(n).t);return}
- const nx=NEXT[curN];if(nx&&byN(nx).src){nextBtn.textContent=byN(nx).t;nextBtn.dataset.n=nx;after.classList.add('show')}
+ let nx=NEXT[curN];if(!nx||done.includes(nx)){const u=READY.filter(e=>!done.includes(e.n)&&e.n!==curN);nx=u.length?u[0].n:null}if(nx&&byN(nx).src){nextBtn.textContent=byN(nx).t;nextBtn.dataset.n=nx;after.classList.add('show')}
 });
 nextBtn.addEventListener('click',()=>load(+nextBtn.dataset.n,true,0));
 ['play','pause','ended'].forEach(t=>au.addEventListener(t,paint));
@@ -530,7 +547,9 @@ if(BAS){
  const unheard=()=>READY.filter(e=>!done.includes(e.n)).sort((a,b)=>b.n-a.n);
  const HB=document.getElementById('heroBtn');
  function heroPick(){
-  if(pos&&byN(pos.n)&&pos.t>20)return{n:pos.n,t:pos.t,k:'Kaldığın yerden',sub:`${byN(pos.n).era} · ${Math.max(1,Math.round(((pos.d||secs(byN(pos.n).len))-pos.t)/60))} dakika kaldı`,pr:pos.t/(pos.d||secs(byN(pos.n).len))};
+  if(curN!==null&&!au.ended&&(!au.paused||au.currentTime>1)){const e=byN(curN),d=au.duration||secs(e.len),left=Math.max(1,Math.round((d-au.currentTime)/60));
+   return{n:curN,k:au.paused?'Kaldığın yerden':'Şimdi dinliyorsun',sub:`${e.era} · ${left} dakika kaldı`,pr:au.currentTime/d}}
+  if(pos&&byN(pos.n)&&pos.t>20&&!done.includes(pos.n))return{n:pos.n,t:pos.t,k:'Kaldığın yerden',sub:`${byN(pos.n).era} · ${Math.max(1,Math.round(((pos.d||secs(byN(pos.n).len))-pos.t)/60))} dakika kaldı`,pr:pos.t/(pos.d||secs(byN(pos.n).len))};
   if(queue.length)return{n:queue[0],k:'Sıradaki',sub:`${byN(queue[0]).era} · ${byN(queue[0]).len} · sırada ${queue.length} bölüm`,q:1};
   const u=unheard();
   if(u.length){const e=u[0];return{n:e.n,k:e.n===LATEST?'Yeni bölüm':'Dinlemediğin bir hikâye',sub:`${e.era} · ${e.p} · ${e.len}`}}
@@ -541,15 +560,38 @@ if(BAS){
  HB.addEventListener('click',()=>{if(curN===H.n){toggle();return}if(H.q)unqueue(H.n);load(H.n,true,H.t||0)});
  const prep=document.getElementById('prep'),shuf=document.getElementById('shuffle'),chipEls=[...document.querySelectorAll('.chips button')];
  let armed=null,plan=null;
- function disarm(){armed=null;plan=null;chipEls.forEach(c=>{c.classList.remove('armed');c.textContent=c.dataset.m+' dk'});shuf.classList.remove('armed');prep.hidden=true}
+ let sess=null,sessCur=null;
+ function disarm(){armed=null;plan=null;chipEls.forEach(c=>{c.classList.remove('armed');c.textContent=c.dataset.m+' dk'});shuf.classList.remove('armed');if(sess)renderSess();else prep.hidden=true}
+ const SAY=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'];
+ function renderSess(){
+  if(!sess){prep.hidden=true;prep.classList.remove('sess');return}
+  prep.classList.add('sess');prep.hidden=false;
+  const left=sess.pick.filter(n=>!sess.ok.includes(n)).reduce((a,n)=>a+(n===curN&&au.duration?au.duration-au.currentTime:(n===curN?secs(byN(n).len)-au.currentTime:secs(byN(n).len))),0);
+  if(!sess.pick.some(n=>!sess.ok.includes(n))){
+   const k=sess.ok.length;
+   prep.innerHTML=`<div class="sh"><span class="k">${sess.min} dakika · bitti</span><button class="x2">Kapat</button></div><p class="end">Bugün ${SAY[k]||k} köpeğin hikâyesine kulak verdin. Onları hatırlamak güzeldi.</p>`;
+  }else{
+   const mm=Math.floor(left/60),ss=String(Math.floor(left%60)).padStart(2,'0');
+   prep.innerHTML=`<div class="sh"><span class="k">Senin için hazırladığım ${sess.min} dakika</span><button class="x2">Kapat</button></div>
+   <div class="cd">${mm}:${ss}<small>kaldı</small></div>
+   <ol>${sess.pick.map(n=>{const e=byN(n),ok=sess.ok.includes(n),on=n===curN&&!ok;const st=ok?'dinlendi':on?(au.paused?'duraklatıldı':'dinleniyor'):'sırada';
+    return `<li class="${ok?'ok':''}${on?' on':''}"><div class="r"><b>${esc(e.t)}</b><span class="s">${st}</span></div>${on?`<div class="bar2"><span style="width:${Math.round(au.currentTime/(au.duration||secs(e.len))*100)}%"></span></div>`:''}</li>`}).join('')}</ol>`;
+  }
+  prep.querySelector('.x2').addEventListener('click',()=>{sess=null;renderSess()});
+ }
+ let lastT=0;
+ au.addEventListener('play',()=>{sessCur=curN;heroDraw();renderSess()});
+ au.addEventListener('pause',()=>{heroDraw();renderSess()});
+ au.addEventListener('ended',()=>{if(sess&&sess.pick.includes(sessCur)&&!sess.ok.includes(sessCur))sess.ok.push(sessCur);heroDraw();renderSess()});
+ au.addEventListener('timeupdate',()=>{const now=Date.now();if(now-lastT<1000)return;lastT=now;if(sess)renderSess();if(H&&H.n===curN&&!au.paused){const pr=HB.querySelector('.prog span');if(pr)pr.style.width=Math.round(au.currentTime/(au.duration||1)*100)+'%'}});
  function buildPlan(min){const lim=min*60;let sum=0;const pick=[];
-  for(const e of unheard().concat(READY.filter(x=>done.includes(x.n)))){const d=secs(e.len);if(sum+d<=lim+180){pick.push(e.n);sum+=d}}
+  const skip=[curN,pos&&pos.n];for(const e of unheard().concat(READY.filter(x=>done.includes(x.n))).filter(e=>!skip.includes(e.n))){const d=secs(e.len);if(sum+d<=lim+180){pick.push(e.n);sum+=d}}
   if(!pick.length){const e=unheard()[0]||byN(LATEST);pick.push(e.n);sum=secs(e.len)}
   return{pick,sum}}
  chipEls.forEach(b=>b.addEventListener('click',()=>{
   const m=+b.dataset.m;
-  if(armed===b){const{pick}=plan;disarm();const first=pick[0],rest=pick.slice(1);queue=rest.concat(queue.filter(n=>!pick.includes(n)));saveQ();load(first,true,0);heroDraw();return}
-  disarm();armed=b;plan=buildPlan(m);b.classList.add('armed');b.textContent='Başla';
+  if(armed===b){const{pick}=plan;sess={pick:pick.slice(),ok:[],min:m};prep.classList.remove('sess');disarm();const first=pick[0],rest=pick.slice(1);queue=rest.concat(queue.filter(n=>!pick.includes(n)));saveQ();load(first,true,0);heroDraw();return}
+  prep.classList.remove('sess');sess=null;disarm();armed=b;plan=buildPlan(m);b.classList.add('armed');b.textContent='Başla';
   const names=plan.pick.map(n=>byN(n).t);
   prep.innerHTML=`<p>Senin için ${m} dakikalık bir dinleme hazırlıyorum. Hazırsan başlayalım mı?</p><p class="eps2">${names.map(esc).join(' · ')} · yaklaşık ${Math.round(plan.sum/60)} dakika</p><button class="go2"><i>${PLAY}</i>Başlayalım</button>`;
   prep.hidden=false;
