@@ -148,6 +148,59 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radiu
 .after.show{display:flex}
 .after button{background:none;border:0;padding:6px 0;color:var(--amber);cursor:pointer;font:inherit;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.ep .row{grid-template-columns:minmax(0,1fr) auto}}
+
+/* ---- v2: öğeler birbirinden ayrışsın, sıra ---- */
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border-radius:999px;font-size:16px;cursor:pointer;line-height:1}
+.btn i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%}
+.btn svg{width:12px;height:12px}
+.btn.go{background:var(--amber);border:1px solid var(--amber);color:#1a1814;font-weight:500}
+.btn.go i{background:rgba(26,24,20,.14)}
+.btn.add{background:none;border:1px solid rgba(236,229,215,.28);color:var(--ink)}
+.btn.add i{color:var(--amber)}
+.btn.add.in{border-color:rgba(214,166,94,.6);color:var(--amber)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.len{margin-left:auto;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* katman başlığı: çekmece gibi, sağda açık bir Aç/Kapat düğmesi */
+.band{grid-template-columns:minmax(0,1fr) auto}
+.band .cnt{display:block;font-size:14.5px;color:var(--muted);margin-top:2px}
+.toggle{display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 14px;border-radius:999px;border:1px solid rgba(236,229,215,.25);font-size:15px;color:var(--ink);white-space:nowrap}
+.open>.band .toggle{border-color:rgba(214,166,94,.5);color:var(--amber)}
+.toggle .chev{color:currentColor}
+/* bölüm kartları: katmanın içinde, daha açık ve çerçeveli */
+.eps{padding:4px 12px 14px}
+.ep{border:0;background:#2d261f;border:1px solid rgba(236,229,215,.10);border-radius:12px;padding:14px 14px 12px;margin-top:10px;box-shadow:0 4px 12px -8px rgba(0,0,0,.7)}
+.ep .yr{font-size:14px}
+.ep .t{font-size:19px;margin:2px 0 1px}
+.ep .d{font-size:16px;line-height:1.45;color:#d9d0bf;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep.on .d{-webkit-line-clamp:unset;display:block}
+.moreBtn{background:none;border:0;padding:0 0 10px;margin-top:-8px;color:var(--amber);font-size:15px;cursor:pointer;font-style:italic}
+.ep.soonEp{background:none;border-style:dashed}
+.ep.now,.pick.now,.latest.now{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber),0 6px 18px -8px rgba(214,166,94,.4)}
+.nowtag{display:none;font-size:13px;color:#1a1814;background:var(--amber);border-radius:999px;padding:2px 9px;margin-left:8px;font-style:normal;vertical-align:2px}
+.now .nowtag{display:inline-block}
+.pick{grid-template-columns:1fr;gap:10px}
+.latest .acts{margin-top:2px}
+/* sıra düğmesi ve paneli */
+.qbtn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(236,229,215,.25);background:none;color:var(--ink);cursor:pointer}
+.qbtn svg{width:18px;height:18px}
+.qbtn b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--amber);color:#1a1814;font-size:12px;display:grid;place-items:center;padding:0 5px;font-weight:600}
+.qbtn b:empty{display:none}
+.sheet{position:fixed;left:0;right:0;bottom:var(--barh,84px);z-index:19;display:none;background:#1d1914;border-top:1px solid rgba(214,166,94,.35);box-shadow:0 -18px 40px rgba(0,0,0,.55);max-height:60vh;overflow:auto}
+.sheet.show{display:block}
+.sheet .in{max-width:760px;margin:0 auto;padding:16px max(18px,env(safe-area-inset-left,0px)) 14px}
+.sheet h3{margin:0 0 4px;font-weight:500;font-size:20px;display:flex;align-items:center;justify-content:space-between}
+.sheet h3 button{background:none;border:0;color:var(--muted);font-size:15px;cursor:pointer;padding:8px 0}
+.sheet .lbl{font-size:14px;color:var(--muted);font-style:italic;margin:12px 0 6px}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.qi .no{width:24px;text-align:center;color:var(--muted);font-size:14px}
+.qi .t{font-size:17px}
+.qi .p{font-size:13.5px}
+.qi .x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(236,229,215,.2);background:none;color:var(--muted);cursor:pointer;font-size:18px}
+.empty{color:var(--muted);font-style:italic;margin:6px 0 4px;font-size:15.5px}
+.toast{position:fixed;left:50%;bottom:calc(var(--barh,84px) + 12px);transform:translate(-50%,10px);z-index:21;background:#ece5d7;color:#1a1814;border-radius:999px;padding:10px 18px;font-size:15.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.skips .skip{display:none}}
 </style>
 </head>
 <body>
@@ -201,9 +254,12 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radiu
   <div class="skips">
    <button class="skip back" id="b15" aria-label="15 saniye geri">−15</button>
    <button class="skip" id="f15" aria-label="15 saniye ileri">+15</button>
+   <button class="qbtn" id="qbtn" aria-label="Dinleme sırası" aria-expanded="false"><svg viewBox="0 0 18 18"><path d="M2 4h10M2 9h10M2 14h6M14 11v6M11 14h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b id="qn"></b></button>
   </div>
  </div>
 </div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Dinleme sırası"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
 <audio id="au" preload="metadata"></audio>
 
 <script>
@@ -239,39 +295,52 @@ const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(
 const secs=l=>{const[m,s]=l.split(':');return +m*60+ +s};
 let done=store.get('done',[]);
 const doneTag=n=>done.includes(n)?'<span class="done">dinlendi</span>':'';
-const playBtn=(n,label)=>`<button class="play" data-n="${n}"><i>${PLAY}</i><span>${label||'Dinle'}</span></button>`;
+const ADD='<svg viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const OK='<svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let queue=store.get('queue',[]).filter(n=>byN(n)&&byN(n).src);
+const playBtn=n=>`<button class="btn go play" data-n="${n}"><i>${PLAY}</i><span>Dinle</span></button>`;
+const addBtn=n=>`<button class="btn add q" data-n="${n}"><i>${ADD}</i><span>Sıraya ekle</span></button>`;
+const acts=(e,showLen)=>`<div class="acts">${playBtn(e.n)}${addBtn(e.n)}${showLen?`<span class="len">${e.len}</span>`:''}</div>`;
 
 /* son bölüm */
 const L=byN(LATEST);
-document.getElementById('latest').innerHTML=`<span class="era">${esc(L.era)} · ${esc(L.p)}</span><span class="badge">${L.len}<span class="lamp" aria-hidden="true"></span></span><h2>${esc(L.t)}</h2><p class="d">${esc(L.d)}</p>${playBtn(L.n)}`;
+document.getElementById('latest').innerHTML=`<span class="era">${esc(L.era)} · ${esc(L.p)}</span><span class="badge">${L.len}<span class="lamp" aria-hidden="true"></span></span><h2>${esc(L.t)}<span class="nowtag">çalıyor</span></h2><p class="d">${esc(L.d)}</p>${acts(L)}`;
+document.getElementById('latest').dataset.n=L.n;
 
 /* bu hafta arşivden: haftaya göre dönen üç seçim */
 const pool=READY.filter(e=>e.n!==LATEST);
 const wk=Math.floor((Date.now()/864e5+3)/7);
 const picks=[0,1,2].map(i=>pool[(wk*3+i)%pool.length]);
-document.getElementById('picks').innerHTML=picks.map(e=>`<div class="pick" id="k${e.n}"><div><span class="era">${esc(e.era)}</span><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} · ${e.len} ${doneTag(e.n)}</span></div><button class="mini" data-n="${e.n}" aria-label="${esc(e.t)} dinle">${PLAY}</button></div>`).join('');
+document.getElementById('picks').innerHTML=picks.map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><div><span class="era">${esc(e.era)}</span><span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span><span class="p">${esc(e.p)} ${doneTag(e.n)}</span></div>${acts(e,true)}</div>`).join('');
 
 /* kesit */
 const kesit=document.getElementById('kesit');
 kesit.innerHTML=LAYERS.map(Y=>{const es=Y.eps.map(byN);return `<div class="layer${es.some(e=>e.src)?' ready':''}" id="y${Y.k}" style="--c:${Y.c}">
  <button class="band" aria-expanded="false">
-  <span><span class="era">${esc(Y.span)}</span><span class="name">${esc(Y.name)}</span></span>
-  <span class="cnt"><span class="dots">${es.map(e=>`<s class="${e.src?'on':''}"></s>`).join('')}</span>${es.length}${CHEV}</span>
+  <span><span class="era">${esc(Y.span)}</span><span class="name">${esc(Y.name)}</span><span class="cnt">${es.length} bölüm</span></span>
+  <span class="toggle"><span class="tl2">Aç</span>${CHEV}</span>
   <span class="line">${esc(Y.line)}</span>
  </button>
- <div class="eps">${es.map(e=>`<div class="ep" id="b${e.n}">
-  <button class="row" aria-expanded="false"><span><span class="yr">${esc(e.era)}</span><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} ${doneTag(e.n)}</span></span><span class="side">${e.src?esc(e.len):'<span class="soon">yakında</span>'}</span></button>
-  <div class="more"><p>${esc(e.d)}</p>${e.src?playBtn(e.n):'<p class="dug">Bu katman henüz kazılmadı.</p>'}</div>
+ <div class="eps">${es.map(e=>`<div class="ep${e.src?'':' soonEp'}" id="b${e.n}" data-n="${e.n}">
+  <span class="yr">${esc(e.era)} · ${esc(e.p)}</span>
+  <span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span>
+  ${doneTag(e.n)}
+  <p class="d">${esc(e.d)}</p>
+  ${e.src?`<button class="moreBtn">Devamını oku</button>${acts(e,true)}`:'<p class="dug" style="margin:0">Yakında. Bu katman henüz kazılmadı.</p>'}
  </div>`).join('')}</div>
 </div>`}).join('');
 
 document.body.addEventListener('click',ev=>{
  const pb=ev.target.closest('.play,.mini');
- if(pb){const n=+pb.dataset.n;if(n===curN)toggle();else load(n,true,0);return}
+ if(pb){const n=+pb.dataset.n;if(n===curN)toggle();else{unqueue(n);load(n,true,0)}return}
+ const qb=ev.target.closest('.q');
+ if(qb){const n=+qb.dataset.n;if(queue.includes(n)){unqueue(n);toast('Sıradan çıkarıldı')}else enqueue(n);return}
  const band=ev.target.closest('.band');
- if(band){const Y=band.parentElement,o=!Y.classList.contains('open');Y.classList.toggle('open',o);band.setAttribute('aria-expanded',o);return}
- const row=ev.target.closest('.ep .row');
- if(row){const E=row.parentElement,o=!E.classList.contains('on');E.classList.toggle('on',o);row.setAttribute('aria-expanded',o)}
+ if(band){const Y=band.parentElement,o=!Y.classList.contains('open');Y.classList.toggle('open',o);band.setAttribute('aria-expanded',o);band.querySelector('.tl2').textContent=o?'Kapat':'Aç';return}
+ const mb=ev.target.closest('.moreBtn');
+ if(mb){const E=mb.closest('.ep'),o=!E.classList.contains('on');E.classList.toggle('on',o);mb.textContent=o?'Kısalt':'Devamını oku';return}
+ const sh=document.getElementById('sheet');
+ if(sh.classList.contains('show')&&!ev.target.closest('#sheet,#qbtn'))openSheet(false);
 });
 
 /* oynatıcı */
@@ -279,12 +348,30 @@ const au=document.getElementById('au'),pp=document.getElementById('pp'),seek=doc
 let curN=null,startAt=0;
 function load(n,go,t){
  const e=byN(n);if(!e||!e.src)return;
- if(curN!==n){au.src=e.src;curN=n;startAt=t||0;nowt.textContent='Bölüm '+n+' · '+e.t;after.classList.remove('show');
+ if(curN!==n){au.src=e.src;curN=n;startAt=t||0;nowt.textContent='Bölüm '+n+' · '+e.t;after.classList.remove('show');setTimeout(renderQ);
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:e.t,artist:'Tarihten Köpekler',album:'Dinle'})}catch(_){}}}
  if(go)toggle(true);
 }
+const qn=document.getElementById('qn'),qbtn=document.getElementById('qbtn'),sheet=document.getElementById('sheet'),sheetIn=document.getElementById('sheetIn'),toastEl=document.getElementById('toast');
+let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2200)}
+function saveQ(){store.set('queue',queue);renderQ()}
+function enqueue(n){if(n===curN&&!au.paused){toast('Bu bölüm zaten çalıyor');return}if(!queue.includes(n))queue.push(n);saveQ();toast(queue.length===1?'Sıraya eklendi':'Sıraya eklendi · sırada '+queue.length+' bölüm')}
+function unqueue(n){const i=queue.indexOf(n);if(i>-1){queue.splice(i,1);saveQ()}}
+function renderQ(){
+ qn.textContent=queue.length||'';
+ document.querySelectorAll('.q').forEach(b=>{const on=queue.includes(+b.dataset.n);b.classList.toggle('in',on);b.querySelector('i').innerHTML=on?OK:ADD;b.querySelector('span').textContent=on?'Sırada':'Sıraya ekle'});
+ const c=curN?byN(curN):null;
+ sheetIn.innerHTML=`<h3>Dinleme sırası <button id="qclose">Kapat</button></h3>
+ ${c?`<p class="lbl">Şimdi</p><div class="qi"><span class="no">▶</span><span><span class="t">${esc(c.t)}</span><span class="p">${esc(c.era)} · ${esc(c.p)}</span></span><span></span></div>`:''}
+ <p class="lbl">Sıradakiler</p>
+ ${queue.length?queue.map((n,i)=>{const e=byN(n);return `<div class="qi"><span class="no">${i+1}</span><span><span class="t">${esc(e.t)}</span><span class="p">${esc(e.era)} · ${e.len}</span></span><button class="x" data-x="${n}" aria-label="${esc(e.t)} sıradan çıkar">×</button></div>`}).join('')+'<p class="empty">Bir bölüm bitince sıradaki kendiliğinden başlar.</p>':'<p class="empty">Sıra boş. Bir bölümün altındaki “Sıraya ekle” ile buraya ekleyebilirsin; çalan bölüm bitince sıradaki kendiliğinden başlar.</p>'}`;
+}
+function openSheet(o){sheet.classList.toggle('show',o);qbtn.setAttribute('aria-expanded',o);if(o)renderQ()}
+qbtn.addEventListener('click',ev=>{ev.stopPropagation();openSheet(!sheet.classList.contains('show'))});
+sheet.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(x){unqueue(+x.dataset.x);return}if(ev.target.id==='qclose')openSheet(false)});
+const setBarH=()=>document.documentElement.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');addEventListener('resize',setBarH);setBarH();
 function toggle(force){
- if(curN===null)load(LATEST,false);
+ if(curN===null){if(queue.length){const n=queue.shift();saveQ();load(n,false)}else load(LATEST,false)}
  const want=force===true?true:au.paused;
  if(want){const p=au.play();if(p&&p.catch)p.catch(()=>{})}else au.pause();
 }
@@ -292,7 +379,7 @@ function paint(){
  const on=!au.paused;pp.innerHTML=on?PAUSE:PLAY;pp.setAttribute('aria-label',on?'Duraklat':'Oynat');
  document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('playing',on&&!!l.querySelector('#b'+curN)));
  document.querySelectorAll('.play').forEach(b=>{const me=+b.dataset.n===curN&&on;b.querySelector('i').innerHTML=me?PAUSE:PLAY;b.querySelector('span').textContent=me?'Duraklat':(+b.dataset.n===curN&&au.currentTime>1?'Devam et':'Dinle')});
- document.querySelectorAll('.mini').forEach(b=>{b.innerHTML=+b.dataset.n===curN&&on?PAUSE:PLAY});
+ document.querySelectorAll('[data-n].ep,.pick,.latest').forEach(el=>el.classList.toggle('now',+el.dataset.n===curN&&on));
 }
 pp.addEventListener('click',()=>toggle());
 document.getElementById('b15').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
@@ -306,6 +393,7 @@ au.addEventListener('timeupdate',()=>{seek.value=Math.floor(au.currentTime);cur.
 au.addEventListener('ended',()=>{
  if(!done.includes(curN)){done.push(curN);store.set('done',done)}
  store.set('pos',null);document.getElementById('resumeBox').hidden=true;
+ if(queue.length){const n=queue.shift();saveQ();load(n,true,0);toast('Sıradaki başladı: '+byN(n).t);return}
  const nx=NEXT[curN];if(nx&&byN(nx).src){nextBtn.textContent=byN(nx).t;nextBtn.dataset.n=nx;after.classList.add('show')}
 });
 nextBtn.addEventListener('click',()=>load(+nextBtn.dataset.n,true,0));
@@ -326,7 +414,7 @@ if(pos&&byN(pos.n)&&byN(pos.n).src&&pos.t>20&&(!pos.d||pos.d-pos.t>20)){
  R.addEventListener('click',()=>{if(curN===pos.n)toggle(true);else load(pos.n,true,pos.t)});
  document.getElementById('resumeBox').hidden=false;
 }
-paint();
+renderQ();paint();
 }
 </script>
 </body>
