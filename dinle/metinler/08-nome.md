@@ -1,6 +1,6 @@
 # Bölüm 8 · Buzun Üstündeki Serum
 Ses: Adam – Calm, Relaxing and Informative · Eleven v4 · stability %62 · 30 Kasım 2026
-Kapanış kuralı: Sahne 1–3 B, Sahne 4 C. Durum: seslendirildi (ElevenLabs geçmişinde ve Downloads'ta), kurgu bekliyor.
+Kapanış kuralı: Sahne 1–3 B, Sahne 4 C. Durum: yayında (7:30).
 
 ## Intro
 Târihten Köpekler.
