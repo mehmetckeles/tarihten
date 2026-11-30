@@ -326,6 +326,14 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 .eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
 .sess .end{font-size:18px}
+
+/* ---- kontrol turu ---- */
+.bar{transition:transform .3s ease}
+.bar.off{transform:translateY(115%);pointer-events:none}
+body.playing .play:not(.me){display:none}
+.lft{color:var(--amber)!important}
+.qi .sh2{width:40px;height:40px;border-radius:50%;border:1px solid rgba(236,229,215,.2);background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.qi .sh2 svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -362,7 +370,6 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 
  <section class="block">
   <p class="kicker">Kazı kesiti</p>
-  <p class="hint" style="margin:0 0 14px">Katmanlar bugünden geçmişe iniyor. Birine dokun, orada açılsın.</p>
   <div class="surface" aria-hidden="true" style="margin-top:0">
    <svg viewBox="0 0 760 34" preserveAspectRatio="none"><path d="M0 26 C60 22 90 28 150 25 S260 20 330 24 S470 29 540 24 S680 21 760 25 L760 34 L0 34Z" fill="#3d3226"/><path d="M0 26 C60 22 90 28 150 25 S260 20 330 24 S470 29 540 24 S680 21 760 25" fill="none" stroke="#6b5a40" stroke-width="1.5"/></svg>
    <span class="now">yüzey · bugün</span>
@@ -377,11 +384,11 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
  </footer>
 </div>
 
-<div class="bar" role="region" aria-label="Dinleme">
+<div class="bar off" role="region" aria-label="Dinleme">
  <div class="in">
   <button class="big" id="pp" aria-label="Oynat"></button>
   <div class="info">
-   <b id="nowt">Bölüm 8 · Buzun Üstündeki Serum</b>
+   <b id="nowt"></b>
    <div class="tl"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="450" step="1" value="0" aria-label="Konum"><span id="dur">7:30</span></div>
    <div class="after" id="after"><span>Bunun ardından:</span><button id="nextBtn"></button></div>
   </div>
@@ -428,7 +435,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const store={get(k,d){try{const v=localStorage.getItem('tk_'+k);return v?JSON.parse(v):d}catch(_){return d}},set(k,v){try{localStorage.setItem('tk_'+k,JSON.stringify(v))}catch(_){}}};
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const secs=l=>{const[m,s]=l.split(':');return +m*60+ +s};
-let done=store.get('done',[]);
+let done=store.get('done',[]);let posmap=store.get('posmap',{});
+const lft=n=>`<span class="done lft" data-l="${n}"></span>`;
+function marks(){document.querySelectorAll('[data-l]').forEach(el=>{const n=+el.dataset.l,m=posmap[n];el.textContent=(m&&!done.includes(n)&&m.t>20&&(m.d||0)-m.t>20)?`· ${Math.max(1,Math.round((m.d-m.t)/60))} dk kaldı`:''})}
 const doneTag=n=>done.includes(n)?'<span class="done">dinlendi</span>':'';
 const ADD='<svg viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const OK='<svg viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -443,10 +452,13 @@ document.getElementById('latest').innerHTML=`<span class="era">${esc(L.era)} · 
 document.getElementById('latest').dataset.n=L.n;
 
 /* bu hafta arşivden: haftaya göre dönen üç seçim */
-const pool=READY.filter(e=>e.n!==LATEST);
+const SHARED=(()=>{const b=+new URLSearchParams(location.search).get('b');return byN(b)&&byN(b).src?b:null})();
+const _p=store.get('pos',null),_q=store.get('queue',[]);
+const HEROGUESS=SHARED||(_p&&_p.t>20&&!done.includes(_p.n)?_p.n:(_q[0]||(READY.filter(e=>!done.includes(e.n)).sort((a,b)=>b.n-a.n)[0]||{}).n));
+const pool=READY.filter(e=>e.n!==LATEST&&e.n!==HEROGUESS);
 const wk=Math.floor((Date.now()/864e5+3)/7);
 const picks=[0,1,2].map(i=>pool[(wk*3+i)%pool.length]);
-document.getElementById('picks').innerHTML=picks.map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}" style="--lc:${(LAYERS.find(Y=>Y.eps.includes(e.n))||{}).c}"><div><span class="era">${esc(e.era)}</span><span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span><span class="p">${esc(e.p)} ${doneTag(e.n)}</span></div>${acts(e,true)}</div>`).join('');
+document.getElementById('picks').innerHTML=picks.map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}" style="--lc:${(LAYERS.find(Y=>Y.eps.includes(e.n))||{}).c}"><div><span class="era">${esc(e.era)}</span><span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span><span class="p">${esc(e.p)} ${doneTag(e.n)}${lft(e.n)}</span></div>${acts(e,true)}</div>`).join('');
 
 /* kesit */
 const kesit=document.getElementById('kesit');
@@ -459,7 +471,7 @@ kesit.innerHTML=LAYERS.map(Y=>{const es=Y.eps.map(byN);return `<div class="layer
  <div class="eps">${es.map(e=>`<div class="ep${e.src?'':' soonEp'}" id="b${e.n}" data-n="${e.n}">
   <span class="yr">${esc(e.era)} · ${esc(e.p)}</span>
   <span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span>
-  ${doneTag(e.n)}
+  ${doneTag(e.n)}${lft(e.n)}
   <p class="d">${esc(e.d)}</p>
   ${e.src?`${acts(e,true)}`:'<p class="dug" style="margin:0">Yakında</p>'}
  </div>`).join('')}</div>
@@ -480,10 +492,10 @@ document.body.addEventListener('click',ev=>{
 
 /* oynatıcı */
 const au=document.getElementById('au'),pp=document.getElementById('pp'),seek=document.getElementById('seek'),cur=document.getElementById('cur'),dur=document.getElementById('dur'),nowt=document.getElementById('nowt'),after=document.getElementById('after'),nextBtn=document.getElementById('nextBtn');
-let curN=null,startAt=0;
+let curN=null,startAt=0;const hist=[];const barEl=document.querySelector('.bar');
 function load(n,go,t){
  const e=byN(n);if(!e||!e.src)return;
- if(curN!==n){au.src=e.src;curN=n;startAt=t||0;nowt.textContent='Bölüm '+n+' · '+e.t;after.classList.remove('show');setTimeout(renderQ);
+ if(curN!==n){au.src=e.src;startAt=t||0;nowt.textContent=e.t;barEl.classList.remove('off');if(curN!==null&&curN!==n)hist.push(curN);curN=n;after.classList.remove('show');setTimeout(renderQ);
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:e.t,artist:'Tarihten Köpekler',album:'Dinle'})}catch(_){}}}
  if(go)toggle(true);
 }
@@ -497,13 +509,16 @@ function renderQ(){
  document.querySelectorAll('.q').forEach(b=>{const on=queue.includes(+b.dataset.n);b.classList.toggle('in',on);b.querySelector('i').innerHTML=on?OK:ADD;b.querySelector('span').textContent=on?'Sırada':'Sıraya ekle'});
  const c=curN?byN(curN):null;
  sheetIn.innerHTML=`<h3>Dinleme sırası <button id="qclose">Kapat</button></h3>
- ${c?`<p class="lbl">Şimdi</p><div class="qi"><span class="no">▶</span><span><span class="t">${esc(c.t)}</span><span class="p">${esc(c.era)} · ${esc(c.p)}</span></span><span></span></div>`:''}
+ ${c?`<p class="lbl">Şimdi</p><div class="qi"><span class="no">▶</span><span><span class="t">${esc(c.t)}</span><span class="p">${esc(c.era)} · ${esc(c.p)}</span></span><button class="sh2" data-share="${c.n}" aria-label="Bu hikâyeyi paylaş"><svg viewBox="0 0 16 16"><path d="M8 10V2M5 5l3-3 3 3M3 8v5h10V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`:''}
  <p class="lbl">Sıradakiler</p>
  ${queue.length?queue.map((n,i)=>{const e=byN(n);return `<div class="qi"><span class="no">${i+1}</span><span><span class="t">${esc(e.t)}</span><span class="p">${esc(e.era)} · ${e.len}</span></span><button class="x" data-x="${n}" aria-label="${esc(e.t)} sıradan çıkar">×</button></div>`}).join('')+'<p class="empty">Bir bölüm bitince sıradaki kendiliğinden başlar.</p>':'<p class="empty">Sıra boş. Bir bölümün altındaki “Sıraya ekle” ile buraya ekleyebilirsin; çalan bölüm bitince sıradaki kendiliğinden başlar.</p>'}`;
 }
 function openSheet(o){sheet.classList.toggle('show',o);qbtn.setAttribute('aria-expanded',o);if(o)renderQ()}
 qbtn.addEventListener('click',ev=>{ev.stopPropagation();openSheet(!sheet.classList.contains('show'))});
-sheet.addEventListener('click',ev=>{ev.stopPropagation();const x=ev.target.closest('[data-x]');if(x){unqueue(+x.dataset.x);return}if(ev.target.id==='qclose')openSheet(false)});
+function share(n){const e=byN(n),url=location.origin+location.pathname+'?b='+n;
+ if(navigator.share){navigator.share({title:e.t+' · Tarihten Köpekler',url}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Bağlantı kopyalandı'),()=>{})}}
+sheet.addEventListener('click',ev=>{ev.stopPropagation();const sb=ev.target.closest('[data-share]');if(sb){share(+sb.dataset.share);return}const x=ev.target.closest('[data-x]');if(x){unqueue(+x.dataset.x);return}if(ev.target.id==='qclose')openSheet(false)});
 const setBarH=()=>document.documentElement.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');addEventListener('resize',setBarH);setBarH();
 function toggle(force){
  if(curN===null){if(queue.length){const n=queue.shift();saveQ();load(n,false)}else load(LATEST,false)}
@@ -511,7 +526,7 @@ function toggle(force){
  if(want){const p=au.play();if(p&&p.catch)p.catch(()=>{})}else au.pause();
 }
 function paint(){
- const on=!au.paused;pp.innerHTML=on?PAUSE:PLAY;pp.setAttribute('aria-label',on?'Duraklat':'Oynat');
+ const on=!au.paused;document.body.classList.toggle('playing',on);document.querySelectorAll('.play').forEach(b=>b.classList.toggle('me',+b.dataset.n===curN));pp.innerHTML=on?PAUSE:PLAY;pp.setAttribute('aria-label',on?'Duraklat':'Oynat');
  document.querySelectorAll('.layer').forEach(l=>l.classList.toggle('playing',on&&!!l.querySelector('#b'+curN)));
  document.querySelectorAll('.play').forEach(b=>{const me=+b.dataset.n===curN&&on;b.querySelector('i').innerHTML=me?PAUSE:PLAY;b.querySelector('span').textContent=me?'Duraklat':(+b.dataset.n===curN&&au.currentTime>1?'Devam et':'Dinle')});
  document.querySelectorAll('[data-n].ep,.pick,.latest').forEach(el=>el.classList.toggle('now',+el.dataset.n===curN&&on));
@@ -519,15 +534,15 @@ function paint(){
 pp.addEventListener('click',()=>toggle());
 document.getElementById('b15').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
 document.getElementById('f15').addEventListener('click',()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+15)});
-const barEl=document.querySelector('.bar');const setPct=()=>{const v=(seek.max?seek.value/seek.max*100:0)+'%';seek.style.setProperty('--pct',v);barEl.style.setProperty('--pct',v)};
+const setPct=()=>{const v=(seek.max?seek.value/seek.max*100:0)+'%';seek.style.setProperty('--pct',v);barEl.style.setProperty('--pct',v)};
 seek.addEventListener('input',()=>{au.currentTime=+seek.value;cur.textContent=fmt(seek.value);setPct()});
 au.addEventListener('loadedmetadata',()=>{seek.max=Math.floor(au.duration);dur.textContent=fmt(au.duration);if(startAt){au.currentTime=startAt;startAt=0}});
 let lastSave=0;
 au.addEventListener('timeupdate',()=>{seek.value=Math.floor(au.currentTime);cur.textContent=fmt(au.currentTime);setPct();
- if(Date.now()-lastSave>4000&&au.currentTime>20){lastSave=Date.now();store.set('pos',{n:curN,t:Math.floor(au.currentTime),d:Math.floor(au.duration||0)})}});
+ if(Date.now()-lastSave>4000&&au.currentTime>20){lastSave=Date.now();store.set('pos',{n:curN,t:Math.floor(au.currentTime),d:Math.floor(au.duration||0)});posmap[curN]={t:Math.floor(au.currentTime),d:Math.floor(au.duration||0)};store.set('posmap',posmap);marks()}});
 au.addEventListener('ended',()=>{
  if(!done.includes(curN)){done.push(curN);store.set('done',done)}
- store.set('pos',null);document.getElementById('resumeBox').hidden=true;
+ store.set('pos',null);delete posmap[curN];store.set('posmap',posmap);marks();document.getElementById('resumeBox').hidden=true;
  if(queue.length){const n=queue.shift();saveQ();load(n,true,0);toast('Sıradaki başladı: '+byN(n).t);return}
  let nx=NEXT[curN];if(!nx||done.includes(nx)){const u=READY.filter(e=>!done.includes(e.n)&&e.n!==curN);nx=u.length?u[0].n:null}if(nx&&byN(nx).src){nextBtn.textContent=byN(nx).t;nextBtn.dataset.n=nx;after.classList.add('show')}
 });
@@ -538,6 +553,8 @@ if('mediaSession' in navigator){try{
  navigator.mediaSession.setActionHandler('pause',()=>au.pause());
  navigator.mediaSession.setActionHandler('seekbackward',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
  navigator.mediaSession.setActionHandler('seekforward',()=>{au.currentTime+=15});
+ navigator.mediaSession.setActionHandler('nexttrack',()=>{let n=null;if(queue.length){n=queue.shift();saveQ()}else{const u=READY.filter(e=>!done.includes(e.n)&&e.n!==curN);n=(NEXT[curN]&&!done.includes(NEXT[curN]))?NEXT[curN]:(u[0]||{}).n}if(n)load(n,true,0)});
+ navigator.mediaSession.setActionHandler('previoustrack',()=>{if(au.currentTime>5||!hist.length){au.currentTime=0;return}const n=hist.pop();load(n,true,0);hist.pop()});
 }catch(_){}}
 
 /* kaldığınız yerden: yalnızca yarım kalmış bir bölüm varsa */
@@ -563,6 +580,7 @@ if(BAS){
  const unheard=()=>READY.filter(e=>!done.includes(e.n)).sort((a,b)=>b.n-a.n);
  const HB=document.getElementById('heroBtn');
  function heroPick(){
+  if(SHARED&&curN===null){const e=byN(SHARED);return{n:SHARED,k:'Sana gönderilen hikâye',sub:`${e.era} · ${e.p} · ${e.len}`}}
   if(curN!==null&&!au.ended&&(!au.paused||au.currentTime>1)){const e=byN(curN),d=au.duration||secs(e.len),left=Math.max(1,Math.round((d-au.currentTime)/60));
    return{n:curN,k:au.paused?'Kaldığın yerden':'Şimdi dinliyorsun',sub:`${e.era} · ${left} dakika kaldı`,pr:au.currentTime/d}}
   if(pos&&byN(pos.n)&&pos.t>20&&!done.includes(pos.n))return{n:pos.n,t:pos.t,k:'Kaldığın yerden',sub:`${byN(pos.n).era} · ${Math.max(1,Math.round(((pos.d||secs(byN(pos.n).len))-pos.t)/60))} dakika kaldı`,pr:pos.t/(pos.d||secs(byN(pos.n).len))};
@@ -627,7 +645,8 @@ if(BAS){
  heroDraw();
  ['play','pause','ended'].forEach(t=>au.addEventListener(t,()=>{const i=HB.querySelector('i');if(i)i.innerHTML=(H&&curN===H.n&&!au.paused)?PAUSE:PLAY}));
 }
-renderQ();paint();
+if(pos&&byN(pos.n)&&pos.t>20&&!done.includes(pos.n)&&!SHARED){load(pos.n,false,pos.t)}
+marks();renderQ();paint();
 }
 </script>
 </body>
