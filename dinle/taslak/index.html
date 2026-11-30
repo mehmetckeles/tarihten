@@ -259,6 +259,25 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 .soonEp .dug{display:inline-block;padding:4px 10px;border:1px solid rgba(243,229,207,.5);border-radius:999px;color:var(--ink);font-size:12px;font-weight:600}
 .btn.add.in span::after{content:" ×";opacity:.7}
 .ep .d{display:block;-webkit-line-clamp:unset;overflow:visible}
+
+/* ---- üst alan denemeleri ---- */
+.hero{margin-top:22px;display:grid;gap:12px}
+.heroBtn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:left;cursor:pointer;border-radius:18px;padding:18px;border:1px solid rgba(242,182,85,.55);background:radial-gradient(120% 120% at 0% 0%,rgba(242,182,85,.22),transparent 60%),#262019;color:var(--ink);font:inherit;box-shadow:0 12px 28px -14px rgba(0,0,0,.9)}
+.heroBtn i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--amber);color:#1b1408;box-shadow:0 0 0 6px rgba(242,182,85,.16)}
+.heroBtn i svg{width:22px;height:22px}
+.heroBtn .k{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.heroBtn b{display:block;font-size:24px;line-height:1.15;font-weight:600;color:#fff6e6;margin:3px 0 2px}
+.heroBtn small{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+.heroBtn .prog{margin-top:9px}
+.time{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:4px 2px}
+.tq{font-family:var(--sans);font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:8px}
+.chips button{font-family:var(--sans);font-size:14.5px;font-weight:500;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid rgba(243,229,207,.4);background:none;color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--sage);border-color:var(--sage);color:#14180f}
+.shuffle{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(243,229,207,.4);background:none;color:var(--ink);font-family:var(--sans);font-size:15px;font-weight:500;cursor:pointer}
+.shuffle svg{width:18px;height:18px;color:var(--amber)}
+.v-hero .lede{font-size:17px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -266,7 +285,12 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
  <header>
   <a class="mark" href="https://mehmetcihatkeles.com/tarihten/">Tarihten Köpekler</a>
   <h1>Dinle</h1>
-  <p class="lede">Her bölümde bir kazı. Toprağın, arşivin ya da bir efsanenin altından bir köpek; birkaç dakikalık bir anlatıda.</p>
+  <p class="lede" id="lede">Her bölümde bir kazı. Toprağın, arşivin ya da bir efsanenin altından bir köpek; birkaç dakikalık bir anlatıda.</p>
+  <div class="hero" id="hero" hidden>
+   <button class="heroBtn" id="heroBtn"></button>
+   <div class="time" id="timeBox" hidden><span class="tq">Ne kadar vaktin var?</span><div class="chips"><button data-m="10">10 dk</button><button data-m="30">30 dk</button><button data-m="60">1 saat</button></div></div>
+   <button class="shuffle" id="shuffle" hidden><svg viewBox="0 0 18 18"><path d="M2 5h3c4 0 5 8 9 8h2M2 13h3c1.6 0 2.7-1.3 3.6-3M11 6.6C11.9 5.6 12.8 5 14 5h2M14 3l2 2-2 2M14 11l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bana bir hikâye seç</span></button>
+  </div>
  </header>
 
  <section class="block" id="resumeBox" hidden>
@@ -472,6 +496,40 @@ if(pos&&byN(pos.n)&&byN(pos.n).src&&pos.t>20&&(!pos.d||pos.d-pos.t>20)){
  R.innerHTML=`<i>${PLAY}</i><span><b>${esc(e.t)}</b><small>${esc(e.era)} · ${left} dakika kaldı</small><span class="prog"><span style="width:${Math.round(pos.t/d*100)}%"></span></span></span>`;
  R.addEventListener('click',()=>{if(curN===pos.n)toggle(true);else load(pos.n,true,pos.t)});
  document.getElementById('resumeBox').hidden=false;
+}
+/* üst alan: ?bas=a tek düğme, b +süre, c +seç */
+const BAS=new URLSearchParams(location.search).get('bas');
+if(BAS){
+ document.body.classList.add('v-hero');
+ document.getElementById('lede').textContent='Her bölümde bir kazı: toprağın, arşivin ya da bir efsanenin altından bir köpek.';
+ document.getElementById('hero').hidden=false;
+ document.getElementById('resumeBox').hidden=true;
+ document.getElementById('latest').closest('section').hidden=true;
+ if(BAS==='b')document.getElementById('timeBox').hidden=false;
+ if(BAS==='c')document.getElementById('shuffle').hidden=false;
+ const unheard=()=>READY.filter(e=>!done.includes(e.n)).sort((a,b)=>b.n-a.n);
+ const HB=document.getElementById('heroBtn');
+ function heroPick(){
+  if(pos&&byN(pos.n)&&pos.t>20)return{n:pos.n,t:pos.t,k:'Kaldığın yerden',sub:`${byN(pos.n).era} · ${Math.max(1,Math.round(((pos.d||secs(byN(pos.n).len))-pos.t)/60))} dakika kaldı`,pr:pos.t/(pos.d||secs(byN(pos.n).len))};
+  if(queue.length)return{n:queue[0],k:'Sıradaki',sub:`${byN(queue[0]).era} · ${byN(queue[0]).len} · sırada ${queue.length} bölüm`,q:1};
+  const u=unheard();
+  if(u.length){const e=u[0];return{n:e.n,k:e.n===LATEST?'Yeni bölüm':'Dinlemediğin bir hikâye',sub:`${e.era} · ${e.p} · ${e.len}`}}
+  const r=READY[Math.floor(Math.random()*READY.length)];return{n:r.n,k:'Yeniden dinle',sub:`${r.era} · ${r.len}`};
+ }
+ let H;
+ function heroDraw(){H=heroPick();const e=byN(H.n);HB.innerHTML=`<i>${PLAY}</i><span><span class="k">${H.k}</span><b>${esc(e.t)}</b><small>${esc(H.sub)}</small>${H.pr?`<span class="prog"><span style="width:${Math.round(H.pr*100)}%"></span></span>`:''}</span>`}
+ HB.addEventListener('click',()=>{if(curN===H.n){toggle();return}if(H.q)unqueue(H.n);load(H.n,true,H.t||0)});
+ document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  const lim=+b.dataset.m*60;let sum=0;const pick=[];
+  for(const e of unheard().concat(READY.filter(x=>done.includes(x.n)))){const d=secs(e.len);if(sum+d<=lim+60){pick.push(e.n);sum+=d}}
+  if(!pick.length)pick.push(unheard()[0]?.n||LATEST);
+  document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));
+  const first=pick.shift();queue=pick.concat(queue.filter(n=>!pick.includes(n)&&n!==first));saveQ();load(first,true,0);
+  toast(`${pick.length+1} bölüm · yaklaşık ${Math.round(sum/60)} dakika`);
+ }));
+ document.getElementById('shuffle').addEventListener('click',()=>{const u=unheard().filter(e=>e.n!==curN);const pool2=u.length?u:READY;const e=pool2[Math.floor(Math.random()*pool2.length)];load(e.n,true,0);toast('Bugünün hikâyesi: '+e.t)});
+ heroDraw();
+ ['play','pause','ended'].forEach(t=>au.addEventListener(t,()=>{const i=HB.querySelector('i');if(i)i.innerHTML=(H&&curN===H.n&&!au.paused)?PAUSE:PLAY}));
 }
 renderQ();paint();
 }
