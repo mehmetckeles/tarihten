@@ -201,6 +201,55 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radiu
 .toast{position:fixed;left:50%;bottom:calc(var(--barh,84px) + 12px);transform:translate(-50%,10px);z-index:21;background:#ece5d7;color:#1a1814;border-radius:999px;padding:10px 18px;font-size:15.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){.skips .skip{display:none}}
+/* ---- v3: renk görev üstleniyor ---- */
+:root{--bg:#161410;--ink:#f3e5cf;--muted:#b9a891;--amber:#f2b655;--amber-soft:rgba(242,182,85,.18);--sage:#a9c193;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body{background:var(--bg)}
+.kicker{font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.strata .layer{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12)),var(--c);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px -12px rgba(0,0,0,.8)}
+.strata .layer::after{opacity:.6}
+.band .era{font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(243,229,207,.78)}
+.band .name{font-size:24px;font-weight:600;color:#fff6e6}
+.band .cnt{font-family:var(--sans);font-size:13.5px;color:rgba(243,229,207,.8)}
+.band .line{color:rgba(243,229,207,.85)}
+.toggle{font-family:var(--sans);font-size:14px;font-weight:500;background:rgba(0,0,0,.28);border-color:rgba(243,229,207,.45);color:#fff6e6}
+.open>.band .toggle{background:rgba(0,0,0,.4);border-color:rgba(243,229,207,.6);color:#fff6e6}
+.ep{background:#1b1815;border:1px solid rgba(0,0,0,.5);box-shadow:0 8px 18px -10px rgba(0,0,0,.9)}
+.ep .yr{font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+.ep .t{font-size:20px;font-weight:600;color:#fff6e6}
+.ep .d{color:#e6d9c3}
+.ep.soonEp{background:rgba(0,0,0,.22);border:1px dashed rgba(243,229,207,.3);box-shadow:none}
+.ep.soonEp .t{color:rgba(243,229,207,.75)}
+.dug{font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.moreBtn{font-family:var(--sans);font-style:normal;font-size:14px;color:var(--amber);text-decoration:underline;text-underline-offset:3px}
+.btn{font-family:var(--sans);font-size:15px;font-weight:500;min-height:44px}
+.btn.go{background:var(--amber);border-color:var(--amber);color:#1b1408}
+.btn.add{border-color:rgba(243,229,207,.45);color:var(--ink)}
+.btn.add i{color:var(--ink)}
+.btn.add.in{background:rgba(169,193,147,.16);border-color:var(--sage);color:var(--sage)}
+.btn.add.in i{color:var(--sage)}
+.len,.done{font-family:var(--sans);font-style:normal;font-size:13px;color:var(--muted)}
+.done{opacity:1;letter-spacing:.04em}
+.ep.now,.pick.now,.latest.now{border-color:rgba(242,182,85,.5);box-shadow:inset 4px 0 0 var(--amber),0 8px 18px -10px rgba(0,0,0,.9)}
+.nowtag{font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.latest{background:radial-gradient(130% 100% at 100% 0%,rgba(242,182,85,.20),transparent 55%),#262019;border-color:rgba(242,182,85,.25)}
+.latest h2{font-weight:600}
+.latest .era,.card .era{font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.06em;color:var(--muted)}
+.resume{background:linear-gradient(90deg,rgba(242,182,85,.16),rgba(242,182,85,.03) 75%),#201b15;border-color:rgba(242,182,85,.55)}
+.resume small{font-family:var(--sans);font-size:13.5px}
+.pick{background:#1d1915;border:1px solid rgba(243,229,207,.10);box-shadow:inset 5px 0 0 var(--lc,#5a4230)}
+.pick .era{font-family:var(--sans);font-style:normal;font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+.pick .t{font-weight:600;color:#fff6e6}
+.p{font-family:var(--sans);font-size:13.5px}
+.bar{background:#2a231b;border-top:2px solid var(--amber);box-shadow:0 -12px 30px rgba(0,0,0,.55)}
+.info b{font-family:var(--sans);font-size:14.5px;font-weight:600;color:#fff6e6}
+.tl{font-family:var(--sans);color:#cdbda6}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(--amber),var(--amber)) 0/var(--pct,0%) 100% no-repeat,#4a4136}
+.qbtn{border-color:rgba(243,229,207,.5);color:#fff6e6}
+.qbtn b{background:var(--sage);color:#14180f}
+.sheet{background:#231d17;border-top:2px solid var(--amber)}
+.sheet h3{font-weight:600}
+.after{font-family:var(--sans);font-size:13.5px}
+.toast{font-family:var(--sans);font-size:14.5px;background:var(--sage);color:#14180f;font-weight:500}
 </style>
 </head>
 <body>
@@ -275,12 +324,13 @@ const EP=[
  {n:7,era:"Efsane",t:"Pazarlığa Gelmeyen Dişi Köpek",p:"Hindistan, Pencap",d:"Rigveda'da tanrıların inekleri çalınır; ırmağı geçip onları bulan Saramā'ya kız kardeşlik ve pay önerilir. Üç bin yıldır aynı cevabı veriyor. Uzun anlatı, dört sahne.",c:"#1f1812",src:"../audio/07-sarama.mp3",len:"7:23"},
  {n:1,era:"14 bin yıl önce",t:"Hasta Yavru",p:"Almanya, Ren kıyısı",d:"Oberkassel'deki mezarda altmış yıl kurt sanılan kemikler, ağır hastalığa rağmen haftalarca yaşatılmış bir yavruya ait çıktı. İnsanla köpeğin birlikte gömüldüğü bilinen en eski mezar. Uzun anlatı, dört sahne.",c:"#16110c",src:"../audio/01-oberkassel.mp3",len:"7:07"}
 ];
+
 const LAYERS=[
- {k:"yakin",name:"Yakın tarih",span:"1900 – bugün",line:"Uzaya, buza ve saraya giden köpekler; belgeleri hâlâ elimizde.",c:"#3a2f24",eps:[9,2,8,4]},
- {k:"yeni",name:"Yeni Çağ",span:"1500 – 1900",line:"Dağ geçitleri, şatolar ve köpeğe yasa koyan bir hükümdar.",c:"#30261c",eps:[5,6]},
- {k:"orta",name:"Orta Çağ",span:"500 – 1500",line:"Azizler, av köpekleri ve yakılan kemikler.",c:"#271e16",eps:[3]},
- {k:"efsane",name:"Efsane ve kutsal metin",span:"tarihsiz",line:"Hiç yaşamamış olabilirler; üç bin yıldır anlatılıyorlar.",c:"#1f1812",eps:[7]},
- {k:"once",name:"Tarihöncesi",span:"yazıdan önce",line:"Toprağın en derin katmanı: anlatıyı yalnızca kemikler taşıyor.",c:"#16110c",eps:[1]}
+ {k:"yakin",name:"Yakın tarih",span:"1900 – bugün",line:"Uzaya, buza ve saraya giden köpekler; belgeleri hâlâ elimizde.",c:"#544739",eps:[9,2,8,4]},
+ {k:"yeni",name:"Yeni Çağ",span:"1500 – 1900",line:"Dağ geçitleri, şatolar ve köpeğe yasa koyan bir hükümdar.",c:"#6a3a2a",eps:[5,6]},
+ {k:"orta",name:"Orta Çağ",span:"500 – 1500",line:"Azizler, av köpekleri ve yakılan kemikler.",c:"#2e4a40",eps:[3]},
+ {k:"efsane",name:"Efsane ve kutsal metin",span:"tarihsiz",line:"Hiç yaşamamış olabilirler; üç bin yıldır anlatılıyorlar.",c:"#2d3a51",eps:[7]},
+ {k:"once",name:"Tarihöncesi",span:"yazıdan önce",line:"Toprağın en derin katmanı: anlatıyı yalnızca kemikler taşıyor.",c:"#6b5126",eps:[1]}
 ];
 const NEXT={8:4,4:8,2:8,5:3,3:5,6:7,7:1,1:2};
 const READY=EP.filter(e=>e.src);
@@ -311,7 +361,7 @@ document.getElementById('latest').dataset.n=L.n;
 const pool=READY.filter(e=>e.n!==LATEST);
 const wk=Math.floor((Date.now()/864e5+3)/7);
 const picks=[0,1,2].map(i=>pool[(wk*3+i)%pool.length]);
-document.getElementById('picks').innerHTML=picks.map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><div><span class="era">${esc(e.era)}</span><span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span><span class="p">${esc(e.p)} ${doneTag(e.n)}</span></div>${acts(e,true)}</div>`).join('');
+document.getElementById('picks').innerHTML=picks.map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}" style="--lc:${(LAYERS.find(Y=>Y.eps.includes(e.n))||{}).c}"><div><span class="era">${esc(e.era)}</span><span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span><span class="p">${esc(e.p)} ${doneTag(e.n)}</span></div>${acts(e,true)}</div>`).join('');
 
 /* kesit */
 const kesit=document.getElementById('kesit');
@@ -326,7 +376,7 @@ kesit.innerHTML=LAYERS.map(Y=>{const es=Y.eps.map(byN);return `<div class="layer
   <span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span>
   ${doneTag(e.n)}
   <p class="d">${esc(e.d)}</p>
-  ${e.src?`<button class="moreBtn">Devamını oku</button>${acts(e,true)}`:'<p class="dug" style="margin:0">Yakında. Bu katman henüz kazılmadı.</p>'}
+  ${e.src?`<button class="moreBtn">Devamını oku</button>${acts(e,true)}`:'<p class="dug" style="margin:0">Yakında</p>'}
  </div>`).join('')}</div>
 </div>`}).join('');
 
@@ -355,7 +405,7 @@ function load(n,go,t){
 const qn=document.getElementById('qn'),qbtn=document.getElementById('qbtn'),sheet=document.getElementById('sheet'),sheetIn=document.getElementById('sheetIn'),toastEl=document.getElementById('toast');
 let tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2200)}
 function saveQ(){store.set('queue',queue);renderQ()}
-function enqueue(n){if(n===curN&&!au.paused){toast('Bu bölüm zaten çalıyor');return}if(!queue.includes(n))queue.push(n);saveQ();toast(queue.length===1?'Sıraya eklendi':'Sıraya eklendi · sırada '+queue.length+' bölüm')}
+function enqueue(n){if(n===curN&&!au.paused){toast('Bu bölüm zaten çalıyor');return}if(!queue.includes(n))queue.push(n);saveQ();toast(queue.length===1?'✓ Sıraya eklendi':'✓ Sıraya eklendi · sırada '+queue.length+' bölüm')}
 function unqueue(n){const i=queue.indexOf(n);if(i>-1){queue.splice(i,1);saveQ()}}
 function renderQ(){
  qn.textContent=queue.length||'';
