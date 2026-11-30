@@ -379,11 +379,11 @@ const EP=[
 ];
 
 const LAYERS=[
- {k:"yakin",name:"Yakın tarih",span:"1900 – bugün",line:"Uzaya, buza ve saraya giden köpekler; belgeleri hâlâ elimizde.",c:"#544739",eps:[9,2,8,4]},
- {k:"yeni",name:"Yeni Çağ",span:"1500 – 1900",line:"Dağ geçitleri, şatolar ve köpeğe yasa koyan bir hükümdar.",c:"#6a3a2a",eps:[5,6]},
- {k:"orta",name:"Orta Çağ",span:"500 – 1500",line:"Azizler, av köpekleri ve yakılan kemikler.",c:"#2e4a40",eps:[3]},
- {k:"efsane",name:"Efsane ve kutsal metin",span:"tarihsiz",line:"Hiç yaşamamış olabilirler; üç bin yıldır anlatılıyorlar.",c:"#2d3a51",eps:[7]},
- {k:"once",name:"Tarihöncesi",span:"yazıdan önce",line:"Toprağın en derin katmanı: anlatıyı yalnızca kemikler taşıyor.",c:"#6b5126",eps:[1]}
+ {k:"yakin",name:"Yakın tarih",span:"1900 – bugün",line:"Belgeler, görüntüler ve tanıklıklar bu hikâyeleri bugüne taşıdı.",c:"#544739",eps:[9,2,8,4]},
+ {k:"yeni",name:"Yeni Çağ",span:"1500 – 1900",line:"Dağ geçitlerinden saray bahçelerine, değişen dünyada insanın yanından ayrılmayan köpekler.",c:"#6a3a2a",eps:[5,6]},
+ {k:"orta",name:"Orta Çağ",span:"500 – 1500",line:"Yüzyıllar boyunca insanın evini, yolunu ve inancını köpekler de paylaştı.",c:"#2e4a40",eps:[3]},
+ {k:"efsane",name:"Efsane ve kutsal metin",span:"tarihsiz",line:"Kuşaktan kuşağa anlatıldılar; hikâyeleri bize böyle ulaştı.",c:"#2d3a51",eps:[7]},
+ {k:"once",name:"Tarihöncesi",span:"yazıdan önce",line:"Henüz yazı yokken, insanla köpeğin ortak hayatı başlamıştı.",c:"#6b5126",eps:[1]}
 ];
 const NEXT={8:4,4:8,2:8,5:3,3:5,6:7,7:1,1:2};
 const READY=EP.filter(e=>e.src);
@@ -521,7 +521,7 @@ if(pos&&byN(pos.n)&&byN(pos.n).src&&pos.t>20&&(!pos.d||pos.d-pos.t>20)){
 const BAS=new URLSearchParams(location.search).get('bas')||'d';
 if(BAS){
  document.body.classList.add('v-hero');
- document.getElementById('lede').textContent='Her bölümde bir kazı: toprağın, arşivin ya da bir efsanenin altından bir köpek.';
+ document.getElementById('lede').textContent='Bazıları yüzyıllar önce yaşadı. Bazılarından geriye bir ad bile kalmadı. Ama onları sevmek için geç kalmış sayılmayız.';
  document.getElementById('hero').hidden=false;
  document.getElementById('resumeBox').hidden=true;
  document.getElementById('latest').closest('section').hidden=true;
