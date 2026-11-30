@@ -310,6 +310,22 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 .sess li .bar2{height:3px;border-radius:2px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
 .sess li .bar2 span{display:block;height:100%;background:var(--sage)}
 .sess .end{font-size:19px;line-height:1.45;margin:6px 0 4px;color:#fff6e6}
+
+.sess .k{display:inline-flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.04em;text-transform:none}
+.sess .k svg{width:15px;height:15px}
+.sess .x2{display:grid;place-items:center;width:40px;height:40px;margin:-8px -8px -8px 0;border-radius:50%;color:var(--muted)}
+.sess .x2 svg{width:16px;height:16px}
+.sess .cd{font-size:28px;margin:2px 0 10px}
+.sess li span.s{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none;color:var(--muted)}
+.sess li span.s svg{width:14px;height:14px}
+.sess li.ok span.s{color:var(--sage)}
+.sess li.on span.s{background:rgba(169,193,147,.18);color:var(--sage)}
+.sess li .r{align-items:center}
+.eq{display:flex;align-items:flex-end;gap:2px;height:12px}
+.eq i{display:block;width:3px;height:40%;background:currentColor;border-radius:1px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.sess .end{font-size:18px}
 </style>
 </head>
 <body>
@@ -487,7 +503,7 @@ function renderQ(){
 }
 function openSheet(o){sheet.classList.toggle('show',o);qbtn.setAttribute('aria-expanded',o);if(o)renderQ()}
 qbtn.addEventListener('click',ev=>{ev.stopPropagation();openSheet(!sheet.classList.contains('show'))});
-sheet.addEventListener('click',ev=>{const x=ev.target.closest('[data-x]');if(x){unqueue(+x.dataset.x);return}if(ev.target.id==='qclose')openSheet(false)});
+sheet.addEventListener('click',ev=>{ev.stopPropagation();const x=ev.target.closest('[data-x]');if(x){unqueue(+x.dataset.x);return}if(ev.target.id==='qclose')openSheet(false)});
 const setBarH=()=>document.documentElement.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');addEventListener('resize',setBarH);setBarH();
 function toggle(force){
  if(curN===null){if(queue.length){const n=queue.shift();saveQ();load(n,false)}else load(LATEST,false)}
@@ -562,6 +578,13 @@ if(BAS){
  let armed=null,plan=null;
  let sess=null,sessCur=null;
  function disarm(){armed=null;plan=null;chipEls.forEach(c=>{c.classList.remove('armed');c.textContent=c.dataset.m+' dk'});shuf.classList.remove('armed');if(sess)renderSess();else prep.hidden=true}
+ const I={
+  x:'<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  sand:'<svg viewBox="0 0 16 16"><path d="M4 2h8M4 14h8M5 2c0 3 6 3 6 6s-6 3-6 6M11 2c0 3-6 3-6 6s6 3 6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  ok:'<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ps:'<svg viewBox="0 0 16 16"><path d="M4.5 3h2.4v10H4.5zM9.1 3h2.4v10H9.1z" fill="currentColor"/></svg>',
+  eq:'<span class="eq"><i></i><i></i><i></i></span>',
+  wait:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>'};
  const SAY=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on'];
  function renderSess(){
   if(!sess){prep.hidden=true;prep.classList.remove('sess');return}
@@ -569,13 +592,13 @@ if(BAS){
   const left=sess.pick.filter(n=>!sess.ok.includes(n)).reduce((a,n)=>a+(n===curN&&au.duration?au.duration-au.currentTime:(n===curN?secs(byN(n).len)-au.currentTime:secs(byN(n).len))),0);
   if(!sess.pick.some(n=>!sess.ok.includes(n))){
    const k=sess.ok.length;
-   prep.innerHTML=`<div class="sh"><span class="k">${sess.min} dakika · bitti</span><button class="x2">Kapat</button></div><p class="end">Bugün ${SAY[k]||k} köpeğin hikâyesine kulak verdin. Onları hatırlamak güzeldi.</p>`;
+   prep.innerHTML=`<div class="sh"><span class="k">${I.ok}${sess.min} dk</span><button class="x2" aria-label="Kapat">${I.x}</button></div><p class="end">Bugün ${SAY[k]||k} köpeğin hikâyesine kulak verdin. Onları hatırlamak güzeldi.</p>`;
   }else{
    const mm=Math.floor(left/60),ss=String(Math.floor(left%60)).padStart(2,'0');
-   prep.innerHTML=`<div class="sh"><span class="k">Senin için hazırladığım ${sess.min} dakika</span><button class="x2">Kapat</button></div>
-   <div class="cd">${mm}:${ss}<small>kaldı</small></div>
-   <ol>${sess.pick.map(n=>{const e=byN(n),ok=sess.ok.includes(n),on=n===curN&&!ok;const st=ok?'dinlendi':on?(au.paused?'duraklatıldı':'dinleniyor'):'sırada';
-    return `<li class="${ok?'ok':''}${on?' on':''}"><div class="r"><b>${esc(e.t)}</b><span class="s">${st}</span></div>${on?`<div class="bar2"><span style="width:${Math.round(au.currentTime/(au.duration||secs(e.len))*100)}%"></span></div>`:''}</li>`}).join('')}</ol>`;
+   prep.innerHTML=`<div class="sh"><span class="k">${I.sand}${sess.min} dk</span><button class="x2" aria-label="Kapat">${I.x}</button></div>
+   <div class="cd" aria-label="kalan süre">${mm}:${ss}</div>
+   <ol>${sess.pick.map(n=>{const e=byN(n),ok=sess.ok.includes(n),on=n===curN&&!ok;const ic=ok?I.ok:on?(au.paused?I.ps:I.eq):I.wait;const lab=ok?'dinlendi':on?(au.paused?'duraklatıldı':'dinleniyor'):'sırada';
+    return `<li class="${ok?'ok':''}${on?' on':''}${on&&!au.paused?' live':''}"><div class="r"><b>${esc(e.t)}</b><span class="s" aria-label="${lab}">${ic}</span></div>${on?`<div class="bar2"><span style="width:${Math.round(au.currentTime/(au.duration||secs(e.len))*100)}%"></span></div>`:''}</li>`}).join('')}</ol>`;
   }
   prep.querySelector('.x2').addEventListener('click',()=>{sess=null;renderSess()});
  }
