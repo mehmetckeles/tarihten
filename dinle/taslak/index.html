@@ -278,6 +278,22 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 .shuffle svg{width:18px;height:18px;color:var(--amber)}
 .v-hero .lede{font-size:17px}
 [hidden]{display:none!important}
+/* ---- D: süre + seç, iki dokunuşlu ---- */
+.time{flex-wrap:wrap}
+.tq{flex-basis:100%}
+.chips button.armed{background:var(--sage);border-color:var(--sage);color:#14180f}
+.shuffle{padding:0;width:44px;justify-content:center;transition:width .25s,padding .25s}
+.shuffle .sl{display:none;white-space:nowrap}
+.shuffle.armed{width:auto;padding:0 16px 0 12px;background:var(--sage);border-color:var(--sage);color:#14180f}
+.shuffle.armed svg{color:#14180f}
+.shuffle.armed .sl{display:inline}
+.prep{border-radius:14px;border:1px solid rgba(169,193,147,.55);background:rgba(169,193,147,.10);padding:14px 16px;font-size:17px;line-height:1.45}
+.prep p{margin:0 0 10px}
+.prep .eps2{font-family:var(--sans);font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.prep .go2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:999px;border:0;background:var(--sage);color:#14180f;font-family:var(--sans);font-size:15px;font-weight:600;cursor:pointer}
+.prep .go2 i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(20,24,15,.15)}
+.prep .go2 svg{width:12px;height:12px}
+
 </style>
 </head>
 <body>
@@ -288,8 +304,12 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
   <p class="lede" id="lede">Her bölümde bir kazı. Toprağın, arşivin ya da bir efsanenin altından bir köpek; birkaç dakikalık bir anlatıda.</p>
   <div class="hero" id="hero" hidden>
    <button class="heroBtn" id="heroBtn"></button>
-   <div class="time" id="timeBox" hidden><span class="tq">Ne kadar vaktin var?</span><div class="chips"><button data-m="10">10 dk</button><button data-m="30">30 dk</button><button data-m="60">1 saat</button></div></div>
-   <button class="shuffle" id="shuffle" hidden><svg viewBox="0 0 18 18"><path d="M2 5h3c4 0 5 8 9 8h2M2 13h3c1.6 0 2.7-1.3 3.6-3M11 6.6C11.9 5.6 12.8 5 14 5h2M14 3l2 2-2 2M14 11l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bana bir hikâye seç</span></button>
+   <div class="time" id="timeBox" hidden>
+    <span class="tq">Ne kadar vaktin var?</span>
+    <div class="chips"><button data-m="10">10 dk</button><button data-m="20">20 dk</button><button data-m="30">30 dk</button></div>
+    <button class="shuffle" id="shuffle" hidden aria-label="Bana bir hikâye seç"><svg viewBox="0 0 18 18"><path d="M2 5h3c4 0 5 8 9 8h2M2 13h3c1.6 0 2.7-1.3 3.6-3M11 6.6C11.9 5.6 12.8 5 14 5h2M14 3l2 2-2 2M14 11l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sl">Bana bir hikâye seç</span></button>
+   </div>
+   <div class="prep" id="prep" hidden></div>
   </div>
  </header>
 
@@ -498,15 +518,16 @@ if(pos&&byN(pos.n)&&byN(pos.n).src&&pos.t>20&&(!pos.d||pos.d-pos.t>20)){
  document.getElementById('resumeBox').hidden=false;
 }
 /* üst alan: ?bas=a tek düğme, b +süre, c +seç */
-const BAS=new URLSearchParams(location.search).get('bas');
+const BAS=new URLSearchParams(location.search).get('bas')||'d';
 if(BAS){
  document.body.classList.add('v-hero');
  document.getElementById('lede').textContent='Her bölümde bir kazı: toprağın, arşivin ya da bir efsanenin altından bir köpek.';
  document.getElementById('hero').hidden=false;
  document.getElementById('resumeBox').hidden=true;
  document.getElementById('latest').closest('section').hidden=true;
- if(BAS==='b')document.getElementById('timeBox').hidden=false;
- if(BAS==='c')document.getElementById('shuffle').hidden=false;
+ if(BAS==='b'||BAS==='c'||BAS==='d')document.getElementById('timeBox').hidden=false;
+ if(BAS==='b'||BAS==='c')document.querySelector('.tq').hidden=BAS==='c',document.querySelector('.chips').hidden=BAS==='c';
+ if(BAS==='c'||BAS==='d')document.getElementById('shuffle').hidden=false;
  const unheard=()=>READY.filter(e=>!done.includes(e.n)).sort((a,b)=>b.n-a.n);
  const HB=document.getElementById('heroBtn');
  function heroPick(){
@@ -519,15 +540,26 @@ if(BAS){
  let H;
  function heroDraw(){H=heroPick();const e=byN(H.n);HB.innerHTML=`<i>${PLAY}</i><span><span class="k">${H.k}</span><b>${esc(e.t)}</b><small>${esc(H.sub)}</small>${H.pr?`<span class="prog"><span style="width:${Math.round(H.pr*100)}%"></span></span>`:''}</span>`}
  HB.addEventListener('click',()=>{if(curN===H.n){toggle();return}if(H.q)unqueue(H.n);load(H.n,true,H.t||0)});
- document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
-  const lim=+b.dataset.m*60;let sum=0;const pick=[];
-  for(const e of unheard().concat(READY.filter(x=>done.includes(x.n)))){const d=secs(e.len);if(sum+d<=lim+60){pick.push(e.n);sum+=d}}
-  if(!pick.length)pick.push(unheard()[0]?.n||LATEST);
-  document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));
-  const first=pick.shift();queue=pick.concat(queue.filter(n=>!pick.includes(n)&&n!==first));saveQ();load(first,true,0);
-  toast(`${pick.length+1} bölüm · yaklaşık ${Math.round(sum/60)} dakika`);
+ const prep=document.getElementById('prep'),shuf=document.getElementById('shuffle'),chipEls=[...document.querySelectorAll('.chips button')];
+ let armed=null,plan=null;
+ function disarm(){armed=null;plan=null;chipEls.forEach(c=>{c.classList.remove('armed');c.textContent=c.dataset.m+' dk'});shuf.classList.remove('armed');prep.hidden=true}
+ function buildPlan(min){const lim=min*60;let sum=0;const pick=[];
+  for(const e of unheard().concat(READY.filter(x=>done.includes(x.n)))){const d=secs(e.len);if(sum+d<=lim+180){pick.push(e.n);sum+=d}}
+  if(!pick.length){const e=unheard()[0]||byN(LATEST);pick.push(e.n);sum=secs(e.len)}
+  return{pick,sum}}
+ chipEls.forEach(b=>b.addEventListener('click',()=>{
+  const m=+b.dataset.m;
+  if(armed===b){const{pick}=plan;disarm();const first=pick[0],rest=pick.slice(1);queue=rest.concat(queue.filter(n=>!pick.includes(n)));saveQ();load(first,true,0);heroDraw();return}
+  disarm();armed=b;plan=buildPlan(m);b.classList.add('armed');b.textContent='Başla';
+  const names=plan.pick.map(n=>byN(n).t);
+  prep.innerHTML=`<p>Senin için ${m} dakikalık bir dinleme hazırlıyorum. Hazırsan başlayalım mı?</p><p class="eps2">${names.map(esc).join(' · ')} · yaklaşık ${Math.round(plan.sum/60)} dakika</p><button class="go2"><i>${PLAY}</i>Başlayalım</button>`;
+  prep.hidden=false;
+  prep.querySelector('.go2').addEventListener('click',()=>b.click());
  }));
- document.getElementById('shuffle').addEventListener('click',()=>{const u=unheard().filter(e=>e.n!==curN);const pool2=u.length?u:READY;const e=pool2[Math.floor(Math.random()*pool2.length)];load(e.n,true,0);toast('Bugünün hikâyesi: '+e.t)});
+ shuf.addEventListener('click',()=>{
+  if(armed!==shuf){disarm();armed=shuf;shuf.classList.add('armed');return}
+  disarm();const u=unheard().filter(e=>e.n!==curN);const pool2=u.length?u:READY.filter(e=>e.n!==curN);const e=pool2[Math.floor(Math.random()*pool2.length)];load(e.n,true,0);toast('Senin için seçtim: '+e.t);
+ });
  heroDraw();
  ['play','pause','ended'].forEach(t=>au.addEventListener(t,()=>{const i=HB.querySelector('i');if(i)i.innerHTML=(H&&curN===H.n&&!au.paused)?PAUSE:PLAY}));
 }
