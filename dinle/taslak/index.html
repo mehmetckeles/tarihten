@@ -258,6 +258,7 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 .bar::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:var(--pct,0%);background:var(--amber);box-shadow:0 0 8px rgba(242,182,85,.6)}
 .soonEp .dug{display:inline-block;padding:4px 10px;border:1px solid rgba(243,229,207,.5);border-radius:999px;color:var(--ink);font-size:12px;font-weight:600}
 .btn.add.in span::after{content:" ×";opacity:.7}
+.ep .d{display:block;-webkit-line-clamp:unset;overflow:visible}
 </style>
 </head>
 <body>
@@ -384,7 +385,7 @@ kesit.innerHTML=LAYERS.map(Y=>{const es=Y.eps.map(byN);return `<div class="layer
   <span class="t">${esc(e.t)}<span class="nowtag">çalıyor</span></span>
   ${doneTag(e.n)}
   <p class="d">${esc(e.d)}</p>
-  ${e.src?`<button class="moreBtn">Devamını oku</button>${acts(e,true)}`:'<p class="dug" style="margin:0">Yakında</p>'}
+  ${e.src?`${acts(e,true)}`:'<p class="dug" style="margin:0">Yakında</p>'}
  </div>`).join('')}</div>
 </div>`}).join('');
 
