@@ -250,6 +250,14 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(var(
 .sheet h3{font-weight:600}
 .after{font-family:var(--sans);font-size:13.5px}
 .toast{font-family:var(--sans);font-size:14.5px;background:var(--sage);color:#14180f;font-weight:500}
+/* ---- v4: ChatGPT ikinci tur ---- */
+.toggle{padding:9px 14px 9px 16px;font-size:15px}
+.eps{padding:6px 18px 18px}
+.ep{margin-top:12px}
+.bar{border-top:2px solid #4a4136}
+.bar::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:var(--pct,0%);background:var(--amber);box-shadow:0 0 8px rgba(242,182,85,.6)}
+.soonEp .dug{display:inline-block;padding:4px 10px;border:1px solid rgba(243,229,207,.5);border-radius:999px;color:var(--ink);font-size:12px;font-weight:600}
+.btn.add.in span::after{content:" ×";opacity:.7}
 </style>
 </head>
 <body>
@@ -434,7 +442,7 @@ function paint(){
 pp.addEventListener('click',()=>toggle());
 document.getElementById('b15').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
 document.getElementById('f15').addEventListener('click',()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+15)});
-const setPct=()=>seek.style.setProperty('--pct',(seek.max?seek.value/seek.max*100:0)+'%');
+const barEl=document.querySelector('.bar');const setPct=()=>{const v=(seek.max?seek.value/seek.max*100:0)+'%';seek.style.setProperty('--pct',v);barEl.style.setProperty('--pct',v)};
 seek.addEventListener('input',()=>{au.currentTime=+seek.value;cur.textContent=fmt(seek.value);setPct()});
 au.addEventListener('loadedmetadata',()=>{seek.max=Math.floor(au.duration);dur.textContent=fmt(au.duration);if(startAt){au.currentTime=startAt;startAt=0}});
 let lastSave=0;
