@@ -334,6 +334,7 @@ body.playing .play:not(.me){display:none}
 .lft{color:var(--amber)!important}
 .qi .sh2{width:40px;height:40px;border-radius:50%;border:1px solid rgba(236,229,215,.2);background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
 .qi .sh2 svg{width:16px;height:16px}
+.hero.listening .heroBtn{display:none}
 </style>
 </head>
 <body>
@@ -538,9 +539,17 @@ const setPct=()=>{const v=(seek.max?seek.value/seek.max*100:0)+'%';seek.style.se
 seek.addEventListener('input',()=>{au.currentTime=+seek.value;cur.textContent=fmt(seek.value);setPct()});
 au.addEventListener('loadedmetadata',()=>{seek.max=Math.floor(au.duration);dur.textContent=fmt(au.duration);if(startAt){au.currentTime=startAt;startAt=0}});
 let lastSave=0;
+let earlyFor=null,warmFor=null;
+function nextCandidate(){if(queue.length)return queue[0];return null}
+au.addEventListener('timeupdate',()=>{
+ const rem=(au.duration||0)-au.currentTime;
+ if(au.duration&&rem<40&&warmFor!==curN){warmFor=curN;const nx=nextCandidate();if(nx){try{const w=new Audio();w.preload='auto';w.src=byN(nx).src;w.load()}catch(_){}}}
+ if(au.duration&&rem<0.9&&!au.paused&&earlyFor!==curN&&nextCandidate()){earlyFor=curN;au.dispatchEvent(new Event('ended'));return}
+});
 au.addEventListener('timeupdate',()=>{seek.value=Math.floor(au.currentTime);cur.textContent=fmt(au.currentTime);setPct();
  if(Date.now()-lastSave>4000&&au.currentTime>20){lastSave=Date.now();store.set('pos',{n:curN,t:Math.floor(au.currentTime),d:Math.floor(au.duration||0)});posmap[curN]={t:Math.floor(au.currentTime),d:Math.floor(au.duration||0)};store.set('posmap',posmap);marks()}});
 au.addEventListener('ended',()=>{
+ if('mediaSession' in navigator){try{navigator.mediaSession.playbackState='playing'}catch(_){}}
  if(!done.includes(curN)){done.push(curN);store.set('done',done)}
  store.set('pos',null);delete posmap[curN];store.set('posmap',posmap);marks();document.getElementById('resumeBox').hidden=true;
  if(queue.length){const n=queue.shift();saveQ();load(n,true,0);toast('Sıradaki başladı: '+byN(n).t);return}
@@ -549,6 +558,7 @@ au.addEventListener('ended',()=>{
 nextBtn.addEventListener('click',()=>load(+nextBtn.dataset.n,true,0));
 ['play','pause','ended'].forEach(t=>au.addEventListener(t,paint));
 if('mediaSession' in navigator){try{
+ au.addEventListener('play',()=>{try{navigator.mediaSession.playbackState='playing'}catch(_){}});au.addEventListener('pause',()=>{try{navigator.mediaSession.playbackState='paused'}catch(_){}});
  navigator.mediaSession.setActionHandler('play',()=>toggle(true));
  navigator.mediaSession.setActionHandler('pause',()=>au.pause());
  navigator.mediaSession.setActionHandler('seekbackward',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
@@ -590,7 +600,7 @@ if(BAS){
   const r=READY[Math.floor(Math.random()*READY.length)];return{n:r.n,k:'Yeniden dinle',sub:`${r.era} · ${r.len}`};
  }
  let H;
- function heroDraw(){H=heroPick();const e=byN(H.n);HB.innerHTML=`<i>${PLAY}</i><span><span class="k">${H.k}</span><b>${esc(e.t)}</b><small>${esc(H.sub)}</small>${H.pr?`<span class="prog"><span style="width:${Math.round(H.pr*100)}%"></span></span>`:''}</span>`}
+ function heroDraw(){document.getElementById('hero').classList.toggle('listening',curN!==null&&!au.paused);H=heroPick();const e=byN(H.n);HB.innerHTML=`<i>${PLAY}</i><span><span class="k">${H.k}</span><b>${esc(e.t)}</b><small>${esc(H.sub)}</small>${H.pr?`<span class="prog"><span style="width:${Math.round(H.pr*100)}%"></span></span>`:''}</span>`}
  HB.addEventListener('click',()=>{if(curN===H.n){toggle();return}if(H.q)unqueue(H.n);load(H.n,true,H.t||0)});
  const prep=document.getElementById('prep'),shuf=document.getElementById('shuffle'),chipEls=[...document.querySelectorAll('.chips button')];
  let armed=null,plan=null;
