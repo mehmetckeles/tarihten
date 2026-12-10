@@ -27,7 +27,7 @@ Birkaç gün sonra bu şehir, köpekleri için… duracak.
 
 Târihten Köpekler.
 Her bölümde bir kazı yapıyor; toprağın, arşivin ya da bir efsanenin altından bir köpeği bugüne çıkarıyoruz.
-Bu bölümde: Bombay, 1832. Köpekleri için kepenk indiren bir şehir.
+Bu bölümde: Bombay, 1832. Köpekleri için hayatı durduran bir şehir.
 Başlıyoruz.
 
 ---
