@@ -786,7 +786,7 @@ kesit.addEventListener('click',findTap);
  const ARA=[0,78,62,50,40];
  const ara=i=>{const d=document.createElement('div');d.className='ara';d.style.height=ARA[i]+'vh';return d};
  for(let i=1;i<Math.min(depth,N);i++)els[i].before(ara(i));
- const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<span class="gunes" aria-hidden="true"></span><img class="yurur" src="${KDIR}k-aile.png?v=3" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
+ const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<span class="gunes" aria-hidden="true"></span><img class="yurur" src="${KDIR}k-aile.png?v=4" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
  /* yardımcılar */
  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
  const at=(host,ev)=>{const r=host.getBoundingClientRect();return[(ev&&ev.clientX!=null?ev.clientX:r.left+r.width/2)-r.left,(ev&&ev.clientY!=null?ev.clientY:r.top+r.height/2)-r.top]};
