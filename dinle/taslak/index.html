@@ -744,6 +744,7 @@ kesit.addEventListener('click',findTap);
 (()=>{
  const PAW='<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="12" cy="15.6" rx="5" ry="4.3"/><ellipse cx="5.9" cy="9.6" rx="1.9" ry="2.5"/><ellipse cx="9.9" cy="6.4" rx="1.9" ry="2.6"/><ellipse cx="14.1" cy="6.4" rx="1.9" ry="2.6"/><ellipse cx="18.1" cy="9.6" rx="1.9" ry="2.5"/></g></svg>';
  const els=[...kesit.querySelectorAll('.kat')],N=els.length,inis=document.getElementById('inis');
+ if(new URLSearchParams(location.search).has('sifirla'))store.set('depth',0);
  let depth=Math.max(0,Math.min(+store.get('depth',0)||0,N));
  els.forEach((el,i)=>el.classList.toggle('gomulu',i>=depth));
  /* sessiz iniş: kökler ve aşağı inip kaybolan pati izleri */
