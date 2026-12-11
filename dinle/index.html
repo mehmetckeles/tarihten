@@ -594,6 +594,22 @@ body.gun footer a{color:#8a5a22}
 @media (prefers-reduced-motion:reduce){.kat.cikis,.seal.acil .burst,.seal.sars,.crumb,.k-nefes .gor,.k-nefes .hale,.k-catlak .cr .ray,.k-tas .stone,.k-kabarik .tm{animation:none}}
 
 .dipte{height:90vh;background:linear-gradient(180deg,transparent 0,transparent 50%,var(--bg) 98%);pointer-events:none}
+
+/* masaüstü: toprak kenardan kenara kalır, içerik ortada ve ölçülü */
+.kat .kh,.kat .finds{max-width:720px;margin-left:auto;margin-right:auto}
+.k-tas .tarla{position:absolute;top:0;bottom:0;left:0;right:0;max-width:760px;margin:0 auto}
+.k-catlak .cr{left:50%;right:auto;width:min(100%,520px);transform:translateX(-50%)}
+.bant{left:50%;right:auto;width:min(108%,980px);transform:translateX(-50%)}
+@media (min-width:700px){
+ .finds{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px}
+ .find .cov{--cf:20px}
+ .find .ft{font-size:13.5px}
+ .kat{padding-left:64px;padding-right:64px}
+ .k-tas .stone{width:92px}
+ .k-tas .delik{width:72px;height:40px}
+ .bant{width:min(108%,760px);height:440px;margin-top:-220px}
+ .kat .kh,.kat .finds{max-width:820px}
+}
 /* düzeltmeler */
 .heroBtn .cov i{all:unset;display:grid;place-items:center;width:auto;height:auto;background:none;box-shadow:none}
 .heroBtn .cov .pl svg{width:16px;height:16px}
@@ -824,7 +840,7 @@ kesit.addEventListener('click',findTap);
   tas(h,open){const n=9;let s2=11;const r2=()=>{s2=(s2*9301+49297)%233280;return s2/233280};
    const P=[];for(let i=0;i<n;i++){const x=i%2?62+r2()*22:16+r2()*22,y=6+i*(88/(n-1))+r2()*3;P.push([x,y,Math.round(r2()*40-20),(i*0.7).toFixed(1)+'s',i%3,r2()<.5])}
    h.style.height=Math.round(n*15)+'vh';
-   h.innerHTML=P.map(([x,y])=>`<span class="delik" style="left:${x}%;top:${y}%"></span>`).join('')+P.map(([x,y,r,d,img,fl])=>`<span class="stone" role="button" aria-label="Taşı kaldır" style="left:${x}%;top:${y}%;--rot:${r}deg;--dl:${d};--fl:${fl?-1:1}"><img src="${KDIR}k-tas${img+1}.png" alt=""></span>`).join('');
+   h.innerHTML='<div class="tarla">'+P.map(([x,y])=>`<span class="delik" style="left:${x}%;top:${y}%"></span>`).join('')+P.map(([x,y,r,d,img,fl])=>`<span class="stone" role="button" aria-label="Taşı kaldır" style="left:${x}%;top:${y}%;--rot:${r}deg;--dl:${d};--fl:${fl?-1:1}"><img src="${KDIR}k-tas${img+1}.png" alt=""></span>`).join('')+'</div>';
    const st=[...h.querySelectorAll('.stone')],dl=[...h.querySelectorAll('.delik')];let k=0;
    const lift=(s,ev)=>{const i=st.indexOf(s);if(s.classList.contains('kalkti'))return;s.classList.add('kalkti');dl[i].classList.add('on');k++;vib(k<n?14:[20,40,30]);const[x,y]=at(h,ev);crumbs(h,x,y,6);
     if(k>=n){h.style.setProperty('--bx','50%');h.style.setProperty('--by','96%');setTimeout(open,450)}};
