@@ -24,7 +24,7 @@ Başlıyoruz.
 
 [SES: rüzgârlı bir alan, uzakta bir motor, tek tük komutlar]
 
-Sovyetler Birliği köpeği orduya erken aldı. 1924'te Moskova yakınında askerî köpekler için bir okul kuruldu: Krasnaya Zvezda, yani Kızıl Yıldız. Fikrin arkasında Vsevolod Yazykov adında bir eğitmen vardı. Ona göre köpek cephede haber taşıyabilir, yaralı çekebilir, mayın bulabilirdi.
+Sovyetler Birliği, köpeği orduya erken aldı. 1924'te Moskova yakınında askerî köpekler için bir okul kuruldu: Krasnaya Zvezda, yani Kızıl Yıldız. Fikrin arkasında Vsevolod Yazykov adında bir eğitmen vardı. Ona göre köpek cephede haber taşıyabilir, yaralı çekebilir, mayın bulabilirdi.
 
 1930'larda bu görevlere bir yenisi eklendi. Köpek artık yalnızca taşıyan, arayan, bulan değil… patlayan olacaktı.
 
