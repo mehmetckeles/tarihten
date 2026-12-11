@@ -771,7 +771,7 @@ const HEROGUESS=SHARED||(_p&&_p.t>20&&!done.includes(_p.n)?_p.n:(_q[0]||(READY.f
 const pool=READY.filter(e=>e.n!==LATEST&&e.n!==HEROGUESS);
 const wk=Math.floor((Date.now()/864e5+3)/7);
 const picks=[0,1,2].map(i=>pool[(wk*3+i)%pool.length]);
-document.getElementById('picks').innerHTML=READY.filter(e=>e.n!==LATEST).sort((a,b)=>b.n-a.n).slice(0,6).map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><button class="cv play" data-n="${e.n}" aria-label="${esc(e.t)} dinle"><span hidden>Dinle</span>${cov(e,{pl:1})}</button><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} · ${e.len}${lft(e.n)}</span></div>`).join('');
+document.getElementById('picks').innerHTML=READY.slice().sort((a,b)=>b.n-a.n).slice(0,6).map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><button class="cv play" data-n="${e.n}" aria-label="${esc(e.t)} dinle"><span hidden>Dinle</span>${cov(e,{pl:1})}</button><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} · ${e.len}${lft(e.n)}</span></div>`).join('');
 /* kazı alanı: kenardan kenara toprak; geçişler belirsiz, her çağ kendi hareketiyle açılır, altından buluntular çıkar */
 const kesit=document.getElementById('kesit');
 const ROT=[-3,2,-1.5,3,-2.5,1.5];
