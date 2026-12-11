@@ -438,12 +438,12 @@ html,body{overflow-x:clip;overflow-anchor:none}
 .tam{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;width:auto}
 .surface.tam{margin-bottom:0}
 .inis{position:relative;height:150vh;overflow:hidden;margin-top:24px;
- background:linear-gradient(180deg,rgba(14,11,8,.55) 0%,rgba(14,11,8,.8) 70%),var(--toprak) 0 0/400px 400px;
+ background:var(--gren) 0 0/720px 720px,var(--gren) 233px 391px/1110px 1110px,linear-gradient(180deg,#2a2017 0%,#21190f 45%,#1a140e 100%);background-blend-mode:soft-light,soft-light,normal;
  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18vh,#000 50vh);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 18vh,#000 50vh)}
 .inis.kisa{height:80vh}
 .inis .iz{position:absolute;width:24px;height:24px;color:rgba(8,6,4,.7);filter:drop-shadow(0 1px 0 rgba(255,235,200,.08))}
 .inis .iz svg{width:100%;height:100%}
-#kesit{padding-left:0;background:linear-gradient(rgba(14,11,8,.8),rgba(14,11,8,.8)),var(--toprak) 0 0/400px 400px}
+#kesit{padding-left:0;background:var(--gren) 0 0/720px 720px,var(--gren) 233px 391px/1110px 1110px,linear-gradient(180deg,#1a140e 0%,#1f1610 16%,#1b1711 32%,#181510 48%,#1e1712 64%,#1b150f 80%,#1d1610 100%);background-blend-mode:soft-light,soft-light,normal}
 .ara{position:relative}
 #kesit::before{display:none}
 .kat::before{display:none}
@@ -538,7 +538,7 @@ html,body{overflow-x:clip;overflow-anchor:none}
 .k-fosil.ayril .yarim.r{transform:translateX(62%)}
 
 /* katman: açılınca buluntular */
-.kat{background:linear-gradient(color-mix(in srgb,var(--c) 80%,transparent),color-mix(in srgb,var(--c) 80%,transparent)),var(--toprak) 0 0/400px 400px;border:0;border-radius:0;margin:0;padding:70px 18px 70px 48px;box-shadow:none;
+.kat{background:var(--gren) 0 0/720px 720px,var(--gren) 233px 391px/1110px 1110px,linear-gradient(color-mix(in srgb,var(--c) 86%,#1a140e),color-mix(in srgb,var(--c) 86%,#1a140e));background-blend-mode:soft-light,soft-light,normal;border:0;border-radius:0;margin:0;padding:70px 18px 70px 48px;box-shadow:none;
  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%)}
 .kpanel .kat{-webkit-mask-image:none;mask-image:none;padding:34px 18px 26px}
 .kat.gomulu{display:none}
@@ -552,22 +552,26 @@ html,body{overflow-x:clip;overflow-anchor:none}
 .kat .kh .era{font-style:italic;color:rgba(243,229,207,.7);font-size:14px;margin:0}
 .finds{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
 .find{position:relative;transform:rotate(var(--r,0deg))}
-.find .fb{all:unset;display:block;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.find .fb{all:unset;position:relative;display:block;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .find .cov{width:100%;--cf:18px;border-radius:6px;box-shadow:0 8px 16px -8px rgba(0,0,0,.8)}
-.find::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-7px;height:24%;border-radius:45% 45% 4px 4px;pointer-events:none;
+.find::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-7px;height:13%;border-radius:45% 45% 4px 4px;pointer-events:none;
  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 75%,#0f0c09) 70%);opacity:.9}
+.find .ft{position:absolute;left:9%;right:7%;bottom:13%;z-index:2;font-size:12.5px;line-height:1.18;font-weight:500;color:#fff4de;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .find.bekliyor .cov{filter:grayscale(.7) brightness(.5)}
 .find.bekliyor::after{height:62%;opacity:.97}
 .find.bekliyor .fb{cursor:default}
 .find.now .cov{box-shadow:0 0 0 2px var(--amber),0 0 24px -4px rgba(242,182,85,.7)}
 .find .fb:active .cov{transform:scale(.97)}
 
-/* en dipte gökyüzü */
-.sky{position:relative;overflow:hidden;aspect-ratio:2/3;max-height:760px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px);mask-image:linear-gradient(180deg,transparent 0,#000 120px)}
-.sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s}
-.sky.on img{opacity:1}
-.sky p{position:absolute;left:0;right:0;bottom:7%;z-index:2;margin:0;text-align:center;font-style:italic;font-size:clamp(20px,5.6vw,26px);color:#fff4de;text-shadow:0 2px 14px rgba(0,0,0,.7);opacity:0;transition:opacity 1.6s 1.6s}
+/* en dip: toprak açık, sıcak bir ışığa döner */
+.sky{position:relative;height:190vh;background:linear-gradient(180deg,transparent 0%,#2b1f14 14%,#5b4024 32%,#9a7340 50%,#d2b074 66%,#ecd9ad 80%,#f4e7c6 92%,#f6ebcf 100%)}
+.sky .yurur{position:absolute;left:50%;bottom:34vh;width:min(74vw,380px);transform:translateX(-50%);mix-blend-mode:multiply;opacity:0;transition:opacity 2.4s .3s}
+.sky p{position:absolute;left:0;right:0;bottom:24vh;margin:0;text-align:center;font-style:italic;font-size:clamp(20px,5.6vw,26px);color:#6b4d2c;opacity:0;transition:opacity 2s 1.2s}
+.sky.on .yurur{opacity:.92}
 .sky.on p{opacity:1}
+body.gun{background:linear-gradient(180deg,var(--bg) 0,var(--bg) calc(100% - 420px),#f6ebcf calc(100% - 420px))}
+body.gun footer{color:#7a5f40;margin:0 calc(50% - 50vw);padding:10px max(18px,calc(50vw - 362px)) 40px;background:#f6ebcf}
+body.gun footer a{color:#8a5a22}
 
 /* katman göstergesi */
 .gost{position:fixed;left:6px;top:50%;transform:translate(-14px,-50%);z-index:30;display:flex;flex-direction:column;gap:6px;padding:8px 3px;border-radius:999px;background:rgba(14,11,8,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
@@ -752,9 +756,10 @@ document.getElementById('picks').innerHTML=READY.filter(e=>e.n!==LATEST).sort((a
 const kesit=document.getElementById('kesit');
 const ROT=[-3,2,-1.5,3,-2.5,1.5];
 document.documentElement.style.setProperty('--toprak',`url(${KDIR}k-toprak.jpg)`);
+document.documentElement.style.setProperty('--gren',`url(${KDIR}k-gren.jpg)`);
 document.documentElement.style.setProperty('--efsane',`url(${KDIR}k-efsane.jpg)`);
 document.documentElement.style.setProperty('--fosil',`url(${KDIR}k-fosil.jpg)`);
-const findHTML=(e,j,noid)=>`<div class="find${e.src?'':' bekliyor'}"${noid?'':` id="b${e.n}"`} data-n="${e.n}" style="--r:${ROT[(e.n+j)%ROT.length]}deg">${e.src?`<button class="fb fp" data-n="${e.n}" aria-label="${esc(e.t)} · dinle">${cov(e,{nonew:1})}</button>`:`<span class="fb" aria-label="${esc(e.t)} · yakında">${cov(e,{nonew:1})}</span>`}</div>`;
+const findHTML=(e,j,noid)=>`<div class="find${e.src?'':' bekliyor'}"${noid?'':` id="b${e.n}"`} data-n="${e.n}" style="--r:${ROT[(e.n+j)%ROT.length]}deg">${e.src?`<button class="fb fp" data-n="${e.n}" aria-label="${esc(e.t)} · dinle">${cov(e,{nonew:1})}<span class="ft" aria-hidden="true">${esc(e.t)}</span></button>`:`<span class="fb" aria-label="${esc(e.t)} · yakında">${cov(e,{nonew:1})}</span>`}</div>`;
 const katHTML=(Y,i,noid)=>`<div class="layer kat"${noid?'':` id="y${Y.k}"`} data-i="${i}" style="--c:${Y.c}"><div class="kh"><span class="era">${esc(Y.span)}</span><span class="name">${esc(Y.name)}</span></div><div class="finds">${Y.eps.map(byN).map((e,j)=>findHTML(e,j,noid)).join('')}</div></div>`;
 kesit.innerHTML=LAYERS.map((Y,i)=>katHTML(Y,i)).join('');
 function findTap(ev){const b=ev.target.closest('.find .fp');if(!b)return;const n=+b.dataset.n;if(n===curN){toggle();return}if(curN!==null&&!au.paused){toast('Önce dinlediğini duraklat');return}unqueue(n);load(n,true,0)}
@@ -776,7 +781,7 @@ kesit.addEventListener('click',findTap);
  const ARA=[0,78,62,50,40];
  const ara=i=>{const d=document.createElement('div');d.className='ara';d.style.height=ARA[i]+'vh';return d};
  for(let i=1;i<Math.min(depth,N);i++)els[i].before(ara(i));
- const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<img src="${KDIR}gokyuzu.jpg" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
+ const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<img class="yurur" src="${KDIR}k-yurur.png" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
  /* yardımcılar */
  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
  const at=(host,ev)=>{const r=host.getBoundingClientRect();return[(ev&&ev.clientX!=null?ev.clientX:r.left+r.width/2)-r.left,(ev&&ev.clientY!=null?ev.clientY:r.top+r.height/2)-r.top]};
@@ -833,7 +838,7 @@ kesit.addEventListener('click',findTap);
  let seal=null;const dipte=document.createElement('div');dipte.className='dipte';
  function place(){
   dipte.remove();
-  if(depth>=N){els[N-1].after(sky);requestAnimationFrame(()=>requestAnimationFrame(()=>sky.classList.add('on')));return}
+  if(depth>=N){els[N-1].after(sky);document.body.classList.add('gun');const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){sky.classList.add('on');io.disconnect()}},{threshold:.55});io.observe(sky.querySelector('.yurur'));return}
   const Y=LAYERS[depth],kind=KIND[depth%KIND.length];
   if(depth>0)els[depth].before(ara(depth));
   seal=document.createElement('div');seal.className='seal k-'+kind;seal.dataset.kind=kind;seal.style.setProperty('--c',Y.c);
