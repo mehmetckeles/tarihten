@@ -628,6 +628,10 @@ body.gun footer a{color:#8a5a22}
 .eras .basla i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(27,20,8,.15)}
 .eras .basla svg{width:12px;height:12px}
 .eras .basla:disabled{opacity:.28;cursor:default;transform:none}
+.ust{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding-top:2px}
+.ust .yazar{color:var(--ink);text-decoration:none;font-size:17px;font-weight:600;letter-spacing:.01em}
+.ust .sep{color:rgba(243,229,207,.3)}
+.ust a:hover{color:var(--amber)}
 /* düzeltmeler */
 .heroBtn .cov i{all:unset;display:grid;place-items:center;width:auto;height:auto;background:none;box-shadow:none}
 .heroBtn .cov .pl svg{width:16px;height:16px}
@@ -647,7 +651,7 @@ body.gun footer a{color:#8a5a22}
 <body>
 <div class="wrap">
  <header>
-  <a class="mark" href="https://mehmetcihatkeles.com/tarihten/">Tarihten Köpekler</a>
+  <nav class="ust" aria-label="Site"><a class="yazar" href="https://mehmetcihatkeles.com/">Mehmet Cihat Keleş</a><span class="sep" aria-hidden="true">|</span><a class="mark" href="https://mehmetcihatkeles.com/tarihten/">Tarihten Köpekler</a></nav>
   <h1>Dinle</h1>
   <p class="lede" id="lede">Her bölümde bir kazı. Toprağın, arşivin ya da bir efsanenin altından bir köpek; birkaç dakikalık bir anlatıda.</p>
   <div class="hero" id="hero" hidden>
