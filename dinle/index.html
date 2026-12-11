@@ -615,6 +615,11 @@ body.gun footer a{color:#8a5a22}
 .pick.now .cov{box-shadow:0 0 0 2px var(--amber),0 8px 18px -10px rgba(0,0,0,.9)}
 .pick .lft{display:block;margin-top:3px;color:var(--amber);white-space:nowrap}
 .pick .lft:empty{display:none}
+.eras{display:none}
+.eras.acik{display:flex;animation:erAc .35s ease-out both}
+@keyframes erAc{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.eras button i.hep{background:conic-gradient(#544739,#6a3a2a,#2e4a40,#2d3a51,#6b5126,#544739)}
+.chips button.secili{background:var(--amber);border-color:var(--amber);color:#1b1408}
 /* düzeltmeler */
 .heroBtn .cov i{all:unset;display:grid;place-items:center;width:auto;height:auto;background:none;box-shadow:none}
 .heroBtn .cov .pl svg{width:16px;height:16px}
@@ -1058,16 +1063,21 @@ if(BAS){
  au.addEventListener('pause',()=>{heroDraw();renderSess()});
  au.addEventListener('ended',()=>{if(sess&&sess.pick.includes(sessCur)&&!sess.ok.includes(sessCur))sess.ok.push(sessCur);heroDraw();renderSess()});
  au.addEventListener('timeupdate',()=>{const now=Date.now();if(now-lastT<1000)return;lastT=now;if(sess)renderSess();if(H&&H.n===curN&&!au.paused){const pr=HB.querySelector('.prog span');if(pr)pr.style.width=Math.round(au.currentTime/(au.duration||1)*100)+'%'}});
- function buildPlan(min){const lim=min*60;let sum=0;const pick=[];
-  const skip=[curN,pos&&pos.n];const U=unheard().filter(e=>!skip.includes(e.n));for(const e of (U.length?U:READY.filter(e=>!skip.includes(e.n)))){const d=secs(e.len);if(sum+d<=lim+180){pick.push(e.n);sum+=d}}
-  if(!pick.length){const e=unheard()[0]||byN(LATEST);pick.push(e.n);sum=secs(e.len)}
+ function buildPlan(min,Y){const lim=min*60;let sum=0;const pick=[];
+  const pool=Y?Y.eps.map(byN).filter(e=>e&&e.src):READY.slice();
+  const skip=[curN,pos&&pos.n];const fresh=pool.filter(e=>!done.includes(e.n)&&!skip.includes(e.n)).sort((a,b)=>b.n-a.n);
+  for(const e of (fresh.length?fresh:pool.filter(e=>!skip.includes(e.n)))){const d=secs(e.len);if(sum+d<=lim+180){pick.push(e.n);sum+=d}}
+  if(!pick.length){const e=fresh[0]||pool[0]||byN(LATEST);pick.push(e.n);sum=secs(e.len)}
   return{pick,sum}}
  function startSess(pick,lab){if(!pick.length)return;sess={pick:pick.slice(),ok:[],min:lab,lab};prep.classList.remove('sess');disarm();const first=pick[0],rest=pick.slice(1);queue=rest.concat(queue.filter(n=>!pick.includes(n)));saveQ();load(first,true,0);heroDraw()}
- chipEls.forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.m;startSess(buildPlan(m).pick,m+' dk')}));
- const erasEl=document.getElementById('eras');
- erasEl.innerHTML=LAYERS.map(Y=>`<button data-e="${Y.k}" style="--c:${Y.c}"><i aria-hidden="true"></i>${esc(Y.name)}</button>`).join('');
- erasEl.addEventListener('click',ev=>{const b=ev.target.closest('button[data-e]');if(!b)return;const Y=LAYERS.find(y=>y.k===b.dataset.e);
-  const es=Y.eps.map(byN).filter(e=>e&&e.src&&e.n!==curN);const u=es.filter(e=>!done.includes(e.n));startSess((u.length?u:es).map(e=>e.n),Y.name)});
+ /* süre seçilince, dokunulan yerde "nereden?" seçenekleri açılır */
+ const erasEl=document.getElementById('eras');let secM=null;
+ erasEl.innerHTML=`<button data-e="*"><i aria-hidden="true" class="hep"></i>Fark etmez</button>`+LAYERS.map(Y=>`<button data-e="${Y.k}" style="--c:${Y.c}"><i aria-hidden="true"></i>${esc(Y.name)}</button>`).join('');
+ const kapat=()=>{secM=null;erasEl.classList.remove('acik');chipEls.forEach(c=>c.classList.remove('secili'))};
+ chipEls.forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.m;if(secM===m){kapat();return}
+  secM=m;chipEls.forEach(c=>c.classList.toggle('secili',c===b));erasEl.classList.remove('acik');void erasEl.offsetWidth;erasEl.classList.add('acik')}));
+ erasEl.addEventListener('click',ev=>{const b=ev.target.closest('button[data-e]');if(!b||!secM)return;const Y=b.dataset.e==='*'?null:LAYERS.find(y=>y.k===b.dataset.e);
+  const m=secM;kapat();startSess(buildPlan(m,Y).pick,m+' dk'+(Y?' · '+Y.name:''))});
  shuf.addEventListener('click',()=>{
   disarm();const u=unheard().filter(e=>e.n!==curN);const pool2=u.length?u:READY.filter(e=>e.n!==curN);const e=pool2[Math.floor(Math.random()*pool2.length)];load(e.n,true,0);toast('Senin için seçtim: '+e.t);
  });
