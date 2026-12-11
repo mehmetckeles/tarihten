@@ -393,7 +393,9 @@ body.playing .ib .play:not(.me){display:grid!important;opacity:.35;pointer-event
 /* ── TASLAK Adım 2: şimdi çalıyor ── */
 .bar .info{cursor:pointer}
 .bar .mcov{width:44px;border-radius:8px;--cf:15px}
-.bar .in{grid-template-columns:auto auto minmax(0,1fr) auto!important}
+.bar .in{grid-template-columns:auto minmax(0,1fr) auto auto!important}
+/* oynat/duraklat sağda, baş parmağın yanında */
+.bar .in>#mcov{order:1}.bar .in>.info{order:2}.bar .in>.skips{order:3}.bar .in>#pp{order:4}
 .np{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 22px calc(26px + env(safe-area-inset-bottom,0px));
  background:radial-gradient(120% 70% at 50% 18%,color-mix(in oklab,var(--lc,#4a3a2a) 70%,transparent),transparent 70%),#14120f;
  transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
@@ -565,7 +567,7 @@ html,body{overflow-x:clip;overflow-anchor:none}
 
 /* en dip: toprak açık, sıcak bir ışığa döner */
 .sky{position:relative;height:190vh;background:linear-gradient(180deg,transparent 0%,#2b1f14 14%,#5b4024 32%,#9a7340 50%,#d2b074 66%,#ecd9ad 80%,#f4e7c6 92%,#f6ebcf 100%)}
-.sky .yurur{position:absolute;left:50%;bottom:34vh;width:min(74vw,380px);transform:translateX(-50%);mix-blend-mode:multiply;opacity:0;transition:opacity 2.4s .3s}
+.sky .yurur{position:absolute;left:50%;bottom:34vh;width:min(88vw,460px);transform:translateX(-50%);mix-blend-mode:multiply;opacity:0;transition:opacity 2.4s .3s}
 .sky p{position:absolute;left:0;right:0;bottom:24vh;margin:0;text-align:center;font-style:italic;font-size:clamp(20px,5.6vw,26px);color:#6b4d2c;opacity:0;transition:opacity 2s 1.2s}
 .sky.on .yurur{opacity:.92}
 .sky.on p{opacity:1}
@@ -781,7 +783,7 @@ kesit.addEventListener('click',findTap);
  const ARA=[0,78,62,50,40];
  const ara=i=>{const d=document.createElement('div');d.className='ara';d.style.height=ARA[i]+'vh';return d};
  for(let i=1;i<Math.min(depth,N);i++)els[i].before(ara(i));
- const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<img class="yurur" src="${KDIR}k-yurur.png" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
+ const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<img class="yurur" src="${KDIR}k-yurur.png?v=2" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
  /* yardımcılar */
  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
  const at=(host,ev)=>{const r=host.getBoundingClientRect();return[(ev&&ev.clientX!=null?ev.clientX:r.left+r.width/2)-r.left,(ev&&ev.clientY!=null?ev.clientY:r.top+r.height/2)-r.top]};
