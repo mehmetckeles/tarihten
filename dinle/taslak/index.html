@@ -421,6 +421,15 @@ body.playing .ib .play:not(.me){display:grid!important;opacity:.35;pointer-event
 .np .nx b{display:block;font-weight:500;color:var(--ink);font-size:17px}
 body.npopen{overflow:hidden}
 
+/* kapak resimleri */
+.cov.art{background:linear-gradient(180deg,rgba(15,12,9,.55) 0%,rgba(15,12,9,0) 34%,rgba(15,12,9,0) 62%,rgba(15,12,9,.6) 100%),var(--img) center/cover no-repeat,#241d16}
+.cov.art b{text-shadow:0 1px 8px rgba(0,0,0,.75)}
+.cov.art .bt{text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.cov.art em{color:rgba(246,238,224,.92);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* düzeltmeler */
+.heroBtn .cov i{all:unset;display:grid;place-items:center;width:auto;height:auto;background:none;box-shadow:none}
+.heroBtn .cov .pl svg{width:16px;height:16px}
+.pick .cov .ok{right:auto;left:auto;top:9%;right:8%;bottom:auto}
 /* ── TASLAK Adım 3: önizleme ── */
 .cov{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .cov .ring{position:absolute;inset:0;display:none;place-items:center;background:rgba(20,18,15,.45)}
@@ -558,7 +567,8 @@ const acts=(e,showLen)=>`<div class="acts">${playBtn(e.n)}${addBtn(e.n)}${showLe
 
 
 const LC=n=>(LAYERS.find(Y=>Y.eps.includes(n))||{}).c;
-const cov=(e,o={})=>`<span class="cov" style="--cc:${e.c};--lc:${LC(e.n)}" aria-hidden="true"><b>${e.n}</b>${o.era?`<em>${esc(e.era)}</em>`:''}${e.n===LATEST&&!done.includes(e.n)&&!o.nonew?(o.sm?'<span class="dot"></span>':'<span class="nw">Yeni</span>'):''}${done.includes(e.n)?`<span class="ok">${OK}</span>`:''}${o.pl?`<span class="pl"><i>${PLAY}</i></span>`:''}</span>`;
+const ART=[4,12,13],KDIR='../kapak/';
+const cov=(e,o={})=>`<span class="cov${ART.includes(e.n)?' art':''}" style="--cc:${e.c};--lc:${LC(e.n)}${ART.includes(e.n)?`;--img:url(${KDIR}${String(e.n).padStart(2,'0')}.jpg)`:''}" aria-hidden="true"><b>${e.n}</b>${o.era?`<em>${esc(e.era)}</em>`:''}${e.n===LATEST&&!done.includes(e.n)&&!o.nonew?(o.sm?'<span class="dot"></span>':'<span class="nw">Yeni</span>'):''}${done.includes(e.n)?`<span class="ok">${OK}</span>`:''}${o.pl?`<span class="pl"><i>${PLAY}</i></span>`:''}</span>`;
 const iconPlay=n=>`<button class="play" data-n="${n}" aria-label="Dinle"><i>${PLAY}</i><span>Dinle</span></button>`;
 const iconAdd=(n,cls)=>`<button class="q ${cls||''}" data-n="${n}" aria-label="Sıraya ekle"><i>${ADD}</i><span>Sıraya ekle</span></button>`;
 /* son bölüm */
@@ -806,9 +816,9 @@ marks();renderQ();paint();
 (function(){
  const np=document.getElementById('np'),npCov=document.getElementById('npCov'),npT=document.getElementById('npT'),npS=document.getElementById('npS'),npSeek=document.getElementById('npSeek'),npCur=document.getElementById('npCur'),npDur=document.getElementById('npDur'),npPP=document.getElementById('npPP'),npNx=document.getElementById('npNx'),mcov=document.getElementById('mcov');
  function fill(){if(curN===null)return;const e=byN(curN);np.style.setProperty('--lc',LC(e.n));
-  npCov.innerHTML=cov(e,{era:1,nonew:1}).replace('class="cov"','class="cov npc"').replace('</span>',`</span>`).replace(/<\/span>$/,`<span class="bt">${esc(e.t)}</span></span>`);
+  npCov.innerHTML=cov(e,{era:1,nonew:1}).replace('class="cov','class="cov npc').replace('</span>',`</span>`).replace(/<\/span>$/,`<span class="bt">${esc(e.t)}</span></span>`);
   npT.textContent=e.t;npS.textContent=`Târihten Köpekler · Bölüm ${e.n} · ${e.p}`;
-  mcov.innerHTML=cov(e,{nonew:1}).replace('class="cov"','class="cov mcov"');
+  mcov.innerHTML=cov(e,{nonew:1}).replace('class="cov','class="cov mcov');
   const nx=queue[0];if(nx){const n2=byN(nx);npNx.hidden=false;npNx.innerHTML=`${cov(n2,{nonew:1})}<span><small>Sıradaki</small><b>${esc(n2.t)}</b></span>`}else npNx.hidden=true;
   ppPaint()}
  function ppPaint(){npPP.innerHTML=au.paused?PLAY:PAUSE;npPP.setAttribute('aria-label',au.paused?'Oynat':'Duraklat')}
