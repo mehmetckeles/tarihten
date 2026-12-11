@@ -389,6 +389,37 @@ body.playing .cv.play:not(.me) .pl{display:none}
 .ib button span{display:none}
 body.playing .ib .play:not(.me){display:grid!important;opacity:.35;pointer-events:none}
 .q2.in{border-color:var(--amber);color:var(--amber)}
+
+/* ── TASLAK Adım 2: şimdi çalıyor ── */
+.bar .info{cursor:pointer}
+.bar .mcov{width:44px;border-radius:8px;--cf:15px}
+.bar .in{grid-template-columns:auto auto minmax(0,1fr) auto!important}
+.np{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 22px calc(26px + env(safe-area-inset-bottom,0px));
+ background:radial-gradient(120% 70% at 50% 18%,color-mix(in oklab,var(--lc,#4a3a2a) 70%,transparent),transparent 70%),#14120f;
+ transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.np.show{transform:none}
+.np .top{width:100%;max-width:460px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.np .top button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.np .top button svg{width:22px;height:22px}
+.np .top .brand{font-style:italic;color:var(--amber);font-size:17px}
+.np .npc{width:min(78vw,380px);border-radius:20px;--cf:44px}
+.np .npc em{font-size:13px}
+.np .npc .bt{position:absolute;left:12%;right:10%;bottom:20%;font-size:clamp(24px,6.4vw,30px);line-height:1.1;color:#fff6e6;font-weight:500}
+.np .meta2{width:min(78vw,380px);margin-top:22px}
+.np .meta2 .t{display:block;font-size:24px;line-height:1.15;color:#fff6e6;font-weight:600}
+.np .meta2 .s{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:4px}
+.np .sk{width:min(78vw,380px);margin-top:18px}
+.np .sk input{width:100%;accent-color:var(--amber)}
+.np .sk .tm{display:flex;justify-content:space-between;font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+.np .ctl{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:14px}
+.np .ctl .s15{all:unset;cursor:pointer;font-family:var(--sans);font-size:16px;color:var(--ink);width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(236,229,215,.22)}
+.np .ctl .pp2{all:unset;cursor:pointer;width:84px;height:84px;border-radius:50%;background:var(--amber);color:#1b1408;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(214,166,94,.14)}
+.np .ctl .pp2 svg{width:30px;height:30px}
+.np .nx{all:unset;cursor:pointer;width:min(78vw,380px);margin-top:26px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:16px}
+.np .nx .cov{width:44px;border-radius:8px;--cf:15px}
+.np .nx small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.np .nx b{display:block;font-weight:500;color:var(--ink);font-size:17px}
+body.npopen{overflow:hidden}
 </style>
 </head>
 <body>
@@ -442,6 +473,7 @@ body.playing .ib .play:not(.me){display:grid!important;opacity:.35;pointer-event
 <div class="bar off" role="region" aria-label="Dinleme">
  <div class="in">
   <button class="big" id="pp" aria-label="Oynat"></button>
+  <span id="mcov" aria-hidden="true"></span>
   <div class="info">
    <b id="nowt"></b>
    <div class="tl"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="450" step="1" value="0" aria-label="Konum"><span id="dur">7:30</span></div>
@@ -453,6 +485,15 @@ body.playing .ib .play:not(.me){display:grid!important;opacity:.35;pointer-event
    <button class="qbtn" id="qbtn" aria-label="Dinleme sırası" aria-expanded="false"><svg viewBox="0 0 18 18"><path d="M2 4h10M2 9h10M2 14h6M14 11v6M11 14h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b id="qn"></b></button>
   </div>
  </div>
+</div>
+
+<div class="np" id="np" role="dialog" aria-label="Şimdi çalıyor" aria-hidden="true">
+ <div class="top"><button id="npClose" aria-label="Kapat"><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="brand">Tarihten Köpekler</span><button id="npQ" aria-label="Dinleme sırası"><svg viewBox="0 0 18 18"><path d="M2 4h10M2 9h10M2 14h6M14 11v6M11 14h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+ <div id="npCov"></div>
+ <div class="meta2"><span class="t" id="npT"></span><span class="s" id="npS"></span></div>
+ <div class="sk"><input id="npSeek" type="range" min="0" max="450" step="1" value="0" aria-label="Konum"><div class="tm"><span id="npCur">0:00</span><span id="npDur">0:00</span></div></div>
+ <div class="ctl"><button class="s15" id="npB" aria-label="15 saniye geri">−15</button><button class="pp2" id="npPP" aria-label="Oynat"></button><button class="s15" id="npF" aria-label="15 saniye ileri">+15</button></div>
+ <button class="nx" id="npNx" hidden></button>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Dinleme sırası"><div class="in" id="sheetIn"></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -505,7 +546,7 @@ const acts=(e,showLen)=>`<div class="acts">${playBtn(e.n)}${addBtn(e.n)}${showLe
 
 
 const LC=n=>(LAYERS.find(Y=>Y.eps.includes(n))||{}).c;
-const cov=(e,o={})=>`<span class="cov" style="--cc:${e.c};--lc:${LC(e.n)}" aria-hidden="true"><b>${e.n}</b>${o.era?`<em>${esc(e.era)}</em>`:''}${e.n===LATEST&&!done.includes(e.n)&&!o.nonew?(o.sm?'<span class="dot"></span>':'<span class="nw">Yeni</span>'):''}${done.includes(e.n)?`<span class="ok">${OK}</span>`:''}${o.pl?`<span class="pl">${PLAY}</span>`:''}</span>`;
+const cov=(e,o={})=>`<span class="cov" style="--cc:${e.c};--lc:${LC(e.n)}" aria-hidden="true"><b>${e.n}</b>${o.era?`<em>${esc(e.era)}</em>`:''}${e.n===LATEST&&!done.includes(e.n)&&!o.nonew?(o.sm?'<span class="dot"></span>':'<span class="nw">Yeni</span>'):''}${done.includes(e.n)?`<span class="ok">${OK}</span>`:''}${o.pl?`<span class="pl"><i>${PLAY}</i></span>`:''}</span>`;
 const iconPlay=n=>`<button class="play" data-n="${n}" aria-label="Dinle"><i>${PLAY}</i><span>Dinle</span></button>`;
 const iconAdd=(n,cls)=>`<button class="q ${cls||''}" data-n="${n}" aria-label="Sıraya ekle"><i>${ADD}</i><span>Sıraya ekle</span></button>`;
 /* son bölüm */
@@ -520,7 +561,7 @@ const HEROGUESS=SHARED||(_p&&_p.t>20&&!done.includes(_p.n)?_p.n:(_q[0]||(READY.f
 const pool=READY.filter(e=>e.n!==LATEST&&e.n!==HEROGUESS);
 const wk=Math.floor((Date.now()/864e5+3)/7);
 const picks=[0,1,2].map(i=>pool[(wk*3+i)%pool.length]);
-document.getElementById('picks').innerHTML=pool.slice().sort((a,b)=>((a.n*7+wk)%13)-((b.n*7+wk)%13)).slice(0,6).map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><button class="cv play" data-n="${e.n}" aria-label="${esc(e.t)} dinle"><span hidden>Dinle</span>${cov(e,{pl:1}).replace('<span class="pl">'+PLAY+'</span>','<span class="pl"><i>'+PLAY+'</i></span>')}</button><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} · ${e.len}${lft(e.n)}</span><span class="ib q2wrap">${iconAdd(e.n,'q2')}</span></div>`).join('');
+document.getElementById('picks').innerHTML=pool.slice().sort((a,b)=>((a.n*7+wk)%13)-((b.n*7+wk)%13)).slice(0,6).map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><button class="cv play" data-n="${e.n}" aria-label="${esc(e.t)} dinle"><span hidden>Dinle</span>${cov(e,{pl:1})}</button><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} · ${e.len}${lft(e.n)}</span><span class="ib q2wrap">${iconAdd(e.n,'q2')}</span></div>`).join('');
 /* kesit */
 const kesit=document.getElementById('kesit');
 kesit.innerHTML=LAYERS.map(Y=>{const es=Y.eps.map(byN);return `<div class="layer${es.some(e=>e.src)?' ready':''}" id="y${Y.k}" style="--c:${Y.c}">
@@ -717,6 +758,32 @@ if(BAS){
 }
 if(pos&&byN(pos.n)&&pos.t>20&&!done.includes(pos.n)&&!SHARED){load(pos.n,false,pos.t)}
 marks();renderQ();paint();
+
+/* ── TASLAK Adım 2: şimdi çalıyor ekranı ── */
+(function(){
+ const np=document.getElementById('np'),npCov=document.getElementById('npCov'),npT=document.getElementById('npT'),npS=document.getElementById('npS'),npSeek=document.getElementById('npSeek'),npCur=document.getElementById('npCur'),npDur=document.getElementById('npDur'),npPP=document.getElementById('npPP'),npNx=document.getElementById('npNx'),mcov=document.getElementById('mcov');
+ function fill(){if(curN===null)return;const e=byN(curN);np.style.setProperty('--lc',LC(e.n));
+  npCov.innerHTML=cov(e,{era:1,nonew:1}).replace('class="cov"','class="cov npc"').replace('</span>',`</span>`).replace(/<\/span>$/,`<span class="bt">${esc(e.t)}</span></span>`);
+  npT.textContent=e.t;npS.textContent=`Târihten Köpekler · Bölüm ${e.n} · ${e.p}`;
+  mcov.innerHTML=cov(e,{nonew:1}).replace('class="cov"','class="cov mcov"');
+  const nx=queue[0];if(nx){const n2=byN(nx);npNx.hidden=false;npNx.innerHTML=`${cov(n2,{nonew:1})}<span><small>Sıradaki</small><b>${esc(n2.t)}</b></span>`}else npNx.hidden=true;
+  ppPaint()}
+ function ppPaint(){npPP.innerHTML=au.paused?PLAY:PAUSE;npPP.setAttribute('aria-label',au.paused?'Oynat':'Duraklat')}
+ function open(o){if(o&&curN===null)return;if(o)fill();np.classList.toggle('show',o);np.setAttribute('aria-hidden',!o);document.body.classList.toggle('npopen',o)}
+ document.querySelector('.bar .info').addEventListener('click',ev=>{if(ev.target.closest('input,button'))return;open(true)});
+ mcov.addEventListener('click',()=>open(true));
+ document.getElementById('npClose').addEventListener('click',()=>open(false));
+ addEventListener('keydown',ev=>{if(ev.key==='Escape')open(false)});
+ document.getElementById('npQ').addEventListener('click',ev=>{ev.stopPropagation();open(false);openSheet(true)});
+ npPP.addEventListener('click',()=>toggle());
+ document.getElementById('npB').addEventListener('click',()=>{au.currentTime=Math.max(0,au.currentTime-15)});
+ document.getElementById('npF').addEventListener('click',()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+15)});
+ npSeek.addEventListener('input',()=>{au.currentTime=+npSeek.value});
+ npNx.addEventListener('click',()=>{const n=queue[0];if(n){unqueue(n);load(n,true,0);setTimeout(fill,50)}});
+ au.addEventListener('loadedmetadata',()=>{npSeek.max=Math.floor(au.duration);npDur.textContent=fmt(au.duration);fill()});
+ au.addEventListener('timeupdate',()=>{npSeek.value=Math.floor(au.currentTime);npCur.textContent=fmt(au.currentTime)});
+ ['play','pause','ended'].forEach(t=>au.addEventListener(t,()=>{ppPaint();if(t!=='pause')setTimeout(fill,60)}));
+})();
 }
 </script>
 <script src="https://mehmetcihatkeles.com/js/say.js" defer></script>
