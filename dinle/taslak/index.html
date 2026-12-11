@@ -420,6 +420,17 @@ body.playing .ib .play:not(.me){display:grid!important;opacity:.35;pointer-event
 .np .nx small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .np .nx b{display:block;font-weight:500;color:var(--ink);font-size:17px}
 body.npopen{overflow:hidden}
+
+/* ── TASLAK Adım 3: önizleme ── */
+.cov{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.cov .ring{position:absolute;inset:0;display:none;place-items:center;background:rgba(20,18,15,.45)}
+.cov.pv .ring{display:grid}
+.cov .ring svg{width:56%;height:56%;transform:rotate(-90deg)}
+.cov .ring circle{fill:none;stroke-width:3}
+.cov .ring .bg{stroke:rgba(236,229,215,.25)}
+.cov .ring .fg{stroke:var(--amber);stroke-linecap:round}
+.cov .ring .w{position:absolute;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.hint{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin:-2px 0 10px}
 </style>
 </head>
 <body>
@@ -451,6 +462,7 @@ body.npopen{overflow:hidden}
 
  <section class="block">
   <p class="kicker">Bu hafta arşivden</p>
+  <p class="hint">Bir kapağa basılı tutun, bölümün başını dinleyin.</p>
   <div class="picks" id="picks"></div>
  </section>
 
@@ -758,6 +770,37 @@ if(BAS){
 }
 if(pos&&byN(pos.n)&&pos.t>20&&!done.includes(pos.n)&&!SHARED){load(pos.n,false,pos.t)}
 marks();renderQ();paint();
+
+/* ── TASLAK Adım 3: kapağa basılı tutunca önizleme ── */
+(function(){
+ const PV={1:20.7,2:21.6,3:21,4:21,5:21.5,6:21.1,7:20.4,8:22.5,12:0,13:0},LEN=18;
+ const pa=new Audio();pa.preload='none';let on=null,timer=null,raf=null,t0=0,fadeT=null;
+ function ringHTML(){return '<span class="ring"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="17"/><circle class="fg" cx="20" cy="20" r="17" stroke-dasharray="106.8" stroke-dashoffset="106.8"/></svg><span class="w">Önizleme</span></span>'}
+ function stop(){if(!on)return;clearTimeout(fadeT);cancelAnimationFrame(raf);const c=on;on=null;
+  const v0=pa.volume;let k=0;const f=setInterval(()=>{k++;pa.volume=Math.max(0,v0*(1-k/8));if(k>=8){clearInterval(f);pa.pause()}},40);
+  c.classList.remove('pv');const r=c.querySelector('.ring');if(r)r.remove()}
+ function start(c,n){const e=byN(n);if(!e||!e.src)return;
+  if(curN!==null&&!au.paused){toast('Önizleme için önce dinlediğini duraklat');return}
+  stop();on=c;c.classList.add('pv');c.insertAdjacentHTML('beforeend',ringHTML());const fg=c.querySelector('.fg');
+  if(navigator.vibrate)try{navigator.vibrate(12)}catch(_){}
+  pa.src=e.src;pa.currentTime=0;pa.volume=0;
+  const go=()=>{pa.currentTime=PV[n]||0;const p=pa.play();if(p&&p.catch)p.catch(()=>{});t0=performance.now();
+   let k=0;const fi=setInterval(()=>{k++;pa.volume=Math.min(1,k/10);if(k>=10)clearInterval(fi)},40);
+   const tick=()=>{const u=(performance.now()-t0)/1000/LEN;if(fg)fg.style.strokeDashoffset=106.8*(1-Math.min(1,u));if(u<1&&on===c)raf=requestAnimationFrame(tick)};tick();
+   fadeT=setTimeout(stop,LEN*1000)};
+  if(pa.readyState>=1)go();else pa.addEventListener('loadedmetadata',go,{once:true})}
+ let pressT=null,pressed=false,startX=0,startY=0;
+ const target=ev=>{const c=ev.target.closest('.cov');if(!c)return null;const host=c.closest('[data-n]');return host?{c,n:+host.dataset.n}:null};
+ document.addEventListener('pointerdown',ev=>{const t=target(ev);if(!t)return;pressed=false;startX=ev.clientX;startY=ev.clientY;
+  pressT=setTimeout(()=>{pressed=true;start(t.c,t.n)},450)});
+ document.addEventListener('pointermove',ev=>{if(pressT&&(Math.abs(ev.clientX-startX)>10||Math.abs(ev.clientY-startY)>10)){clearTimeout(pressT);pressT=null}});
+ const end=()=>{clearTimeout(pressT);pressT=null;stop()};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('contextmenu',ev=>{if(ev.target.closest('.cov'))ev.preventDefault()});
+ // uzun basıştan sonra gelen tıklama bölümü başlatmasın
+ document.addEventListener('click',ev=>{if(pressed&&ev.target.closest('.cov')){ev.stopPropagation();ev.preventDefault();pressed=false}},true);
+ au.addEventListener('play',stop);
+})();
 
 /* ── TASLAK Adım 2: şimdi çalıyor ekranı ── */
 (function(){
