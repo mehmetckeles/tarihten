@@ -412,6 +412,7 @@ body.playing .play:not(.me){display:none}
 const EP=[
  {n:9,era:"Bugün",t:"Saraya Giren Köpek",p:"Tayland",d:"Bangkok'ta bir sokakta doğan bir köpek, kralın en sevdiği köpek olur; bir gün de bir mahkeme dosyasına girer.",c:"#3d3226"},
  {n:2,era:"1957",t:"Laika'nın Yörüngesi",p:"Sovyetler Birliği, Moskova",d:"Moskova sokaklarından toplanan Kudryavka, geri dönmesi hiç planlanmamış bir uyduyla yörüngeye çıktı. Sovyetler onun bir hafta yaşadığını söyledi; gerçek kırk beş yıl sonra açıklandı. Uzun anlatı, dört sahne.",c:"#342a20",src:"audio/02-laika.mp3",len:"7:23"},
+ {n:13,era:"1941",t:"Tankın Altındaki Kap",p:"Sovyetler Birliği",d:"Aç bırakılan köpeklere yemeklerini bir tankın altında bulmayı öğrettiler. Savaş geldiğinde o kap yoktu; ateş, korku ve sırtlarındaki yük vardı. Uzun anlatı, dört sahne.",c:"#262724",src:"audio/13-tank.mp3",len:"8:11"},
  {n:8,era:"1925",t:"Buzun Üstündeki Serum",p:"Alaska",d:"Difteri salgınında serum bin kilometrelik donmuş yoldan Nome'a köpeklerle taşındı. Heykel Balto'ya dikildi; yolun en uzun ve en tehlikeli kısmını on iki yaşındaki Togo koştu. Uzun anlatı, dört sahne.",c:"#232a2e",src:"audio/08-nome.mp3",len:"7:30"},
  {n:4,era:"1912",t:"Kızaktaki Son Köpek",p:"Antarktika",d:"Buzun ortasında bir yarık, altı köpek ve üsse dönmeye çalışan iki adam. Kızağı en son Ginger çekti. Uzun anlatı, dört sahne.",c:"#2c261f",src:"audio/04-kizaktaki-son-kopek.mp3",len:"8:15"},
  {n:12,era:"1832",t:"Bombay'da Altı Haziran",p:"Hindistan, Bombay",d:"Bombay'da öldürülen her sokak köpeği için para ödeniyordu. Altı Haziran'da Parsiler sokağa çıktı ve şehrin hayatı durdu: kimsenin olmayan köpekler için. Uzun anlatı, dört sahne.",c:"#2b1d17",src:"audio/12-bombay.mp3?v=3",len:"7:31"},
@@ -423,13 +424,13 @@ const EP=[
 ];
 
 const LAYERS=[
- {k:"yakin",name:"Yakın tarih",span:"1900 – bugün",line:"Belgeler, görüntüler ve tanıklıklar bu hikâyeleri bugüne taşıdı.",c:"#544739",eps:[9,2,8,4]},
+ {k:"yakin",name:"Yakın tarih",span:"1900 – bugün",line:"Belgeler, görüntüler ve tanıklıklar bu hikâyeleri bugüne taşıdı.",c:"#544739",eps:[9,2,13,8,4]},
  {k:"yeni",name:"Yeni Çağ",span:"1500 – 1900",line:"Dağ geçitlerinden saray bahçelerine, değişen dünyada insanın yanından ayrılmayan köpekler.",c:"#6a3a2a",eps:[12,5,6]},
  {k:"orta",name:"Orta Çağ",span:"500 – 1500",line:"Yüzyıllar boyunca insanın evini, yolunu ve inancını köpekler de paylaştı.",c:"#2e4a40",eps:[3]},
  {k:"efsane",name:"Efsane ve kutsal metin",span:"tarihsiz",line:"Kuşaktan kuşağa anlatıldılar; hikâyeleri bize böyle ulaştı.",c:"#2d3a51",eps:[7]},
  {k:"once",name:"Tarihöncesi",span:"yazıdan önce",line:"Henüz yazı yokken, insanla köpeğin ortak hayatı başlamıştı.",c:"#6b5126",eps:[1]}
 ];
-const NEXT={12:5,8:4,4:8,2:8,5:3,3:5,6:7,7:1,1:2};
+const NEXT={13:8,12:5,8:4,4:8,2:8,5:3,3:5,6:7,7:1,1:2};
 const READY=EP.filter(e=>e.src);
 const LATEST=Math.max(...READY.map(e=>e.n));
 const byN=n=>EP.find(e=>e.n===n);
