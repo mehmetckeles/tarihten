@@ -1,0 +1,110 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:G;src:url(eb-garamond-latin-ext-400-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:G;src:url(eb-garamond-latin-400-normal.woff2)}
+@font-face{font-family:G;font-style:italic;src:url(eb-garamond-latin-ext-400-italic.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:G;font-style:italic;src:url(eb-garamond-latin-400-italic.woff2)}
+@font-face{font-family:G;font-weight:500;src:url(eb-garamond-latin-ext-500-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:G;font-weight:500;src:url(eb-garamond-latin-500-normal.woff2)}
+@font-face{font-family:G;font-weight:600;src:url(eb-garamond-latin-ext-600-normal.woff2);unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:G;font-weight:600;src:url(eb-garamond-latin-600-normal.woff2)}
+html,body{margin:0;background:#14120f}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const O=2.4; // sesin bölüm içindeki başlangıcı
+// cümleler: ekran, [ [başlangıç, bitiş, metin], ... ], stil
+const RAW=[
+ ['A',[[0.0,1.66,'1930’ların sonu.']]],
+ ['A',[[2.19,4.18,'Moskova’nın dışında bir eğitim alanı.']]],
+ ['A',[[4.75,6.32,'Bir tankın motoru çalışıyor;'],[6.71,7.60,'gövde titriyor,'],[7.95,10.68,'egzozdan ağır, sıcak bir koku yayılıyor.']]],
+ ['B',[[11.25,12.96,'Biraz ötede bir köpek bekliyor.']]],
+ ['B',[[13.51,15.98,'Ne zamandır yemek yemediğini kimse saymıyor.']]],
+ ['C',[[16.65,18.08,'Bir asker işaret veriyor.']]],
+ ['C',[[18.54,19.33,'Köpek koşuyor;'],[19.84,20.90,'gürültünün içine,'],[21.18,21.99,'demirin altına.']]],
+ ['D',[[22.47,23.80,'Çünkü yemeği orada.'],[24.32,24.96,'Hep orada.']]],
+ ['E',[[26.63,28.17,'Ona öğretilen tek şey bu:']]],
+ ['E',[[29.07,30.85,'tankın altında bir kap var.']],'big'],
+];
+const P=RAW.map(([k,segs,st])=>{const words=[];segs.forEach(([a,b,t])=>{const ws=t.split(' ');ws.forEach((w,i)=>words.push({w,ts:a+O+(b-a)*0.85*(i/ws.length)}))});
+ return {k,s:segs[0][0]+O,e:segs[segs.length-1][1]+O,words,big:st==='big'}});
+const SCR={};P.forEach(p=>{(SCR[p.k]=SCR[p.k]||[]).push(p)});
+const ORDER=['A','B','C','D','E'];
+const scrStart=k=>SCR[k][0].s-0.35;
+const scrEnd=k=>{const i=ORDER.indexOf(k);return i<ORDER.length-1?scrStart(ORDER[i+1]):35.6};
+const TITLE=[36.0,43.2], CTA=[43.5,51.6], END=51.6;
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+const BG='#14120f',INK='#ece5d7',AMB='#d6a65e',MUT='#a39a8a',LINE='#2e2a23';
+const L=170,R=1080-120,TOP=300,BOT=1170;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=u=>u<=0?0:u>=1?1:1-Math.pow(1-u,3);
+function wrap(words,size,style){x.font=`${style||''} ${size}px G`;const lines=[];let cur=[];let w=0;const sp=x.measureText(' ').width;
+ for(const wd of words){const ww=x.measureText(wd).width;if(cur.length&&w+sp+ww>R-L){lines.push(cur);cur=[];w=0}cur.push({w:wd,ww});w+=(cur.length>1?sp:0)+ww}if(cur.length)lines.push(cur);return lines}
+function depth(t){ // sol kenarda kazı çizgisi ve inen nokta
+ const a=cl(t/1.2)*(1-cl((t-CTA[0])/1.5));x.globalAlpha=a;x.fillStyle=LINE;x.fillRect(110,TOP,2,BOT-TOP);
+ const y=TOP+(BOT-TOP)*cl(t/33.5);const g=x.createRadialGradient(111,y,0,111,y,34);g.addColorStop(0,'rgba(214,166,94,.55)');g.addColorStop(1,'rgba(214,166,94,0)');
+ x.fillStyle=g;x.beginPath();x.arc(111,y,34,0,7);x.fill();x.fillStyle=AMB;x.beginPath();x.arc(111,y,8,0,7);x.fill();x.globalAlpha=1}
+function drawScreen(k,t){
+ const s0=scrStart(k),s1=scrEnd(k);const fin=cl((t-s0)/0.4),fout=1-cl((t-(s1-0.45))/0.45);const A=fin*fout;if(A<=0)return;
+ // önce düzeni hesapla
+ const blocks=SCR[k].map(p=>{const size=p.big?100:68;const style=p.big?'500':'';return {p,size,style,lines:wrap(p.words.map(o=>o.w),size,style),lh:size*1.28}});
+ let H=0;blocks.forEach((b,i)=>{H+=b.lines.length*b.lh+(i?(b.p.big?70:34):0)});
+ let y=(TOP+BOT)/2-H/2;
+ blocks.forEach((b,bi)=>{if(bi)y+=b.p.big?70:34;const p=b.p;let wi=0;
+  const past=p.e<t-0.2 && !(k==='E'); // geçmiş satırlar kısılır
+  const next=P[P.indexOf(p)+1];const dim=(next&&next.k===k&&t>next.s)?0.42:1;
+  b.lines.forEach(line=>{let xx=L;y+=b.size;line.forEach(o=>{
+    const ws=p.words[wi].ts;const u=ease((t-ws)/0.3);
+    if(u>0){x.globalAlpha=A*u*(p.big?1:dim);x.font=`${b.style} ${b.size}px G`;x.fillStyle=p.big?AMB:INK;x.fillText(o.w,xx,y+(1-u)*14)}
+    xx+=o.ww+x.measureText(' ').width;wi++});y+=b.lh-b.size});
+ });x.globalAlpha=1}
+function center(txt,size,y,col,a,style){x.globalAlpha=a;x.font=`${style||''} ${size}px G`;x.fillStyle=col;const w=x.measureText(txt).width;x.fillText(txt,540-w/2,y);x.globalAlpha=1}
+function rr(X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+const TOT=494; // bölüm süresi (sn)
+const fmt=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
+function cover(X,Y,S,big){ // bölüm kapağı
+ const g=x.createLinearGradient(X,Y,X,Y+S);g.addColorStop(0,'#3a2a1d');g.addColorStop(1,'#1b1510');x.fillStyle=g;rr(X,Y,S,S,S*0.09);x.fill();
+ const r=x.createRadialGradient(X+S*0.7,Y+S*0.3,0,X+S*0.7,Y+S*0.3,S*0.8);r.addColorStop(0,'rgba(214,166,94,.22)');r.addColorStop(1,'rgba(214,166,94,0)');x.fillStyle=r;rr(X,Y,S,S,S*0.09);x.fill();
+ x.fillStyle=AMB;if(big){x.font=`500 ${S*0.13}px G`;x.fillText('13',X+S*0.1,Y+S*0.2)}else{x.font=`500 ${S*0.42}px G`;const w=x.measureText('13').width;x.fillText('13',X+S/2-w/2,Y+S*0.64)}
+ if(big){x.fillStyle=MUT;x.font=`${S*0.065}px G`;x.fillText('1941 · Sovyetler Birliği',X+S*0.1,Y+S*0.78);
+  x.fillStyle=INK;x.font=`500 ${S*0.09}px G`;x.fillText('Tankın Altındaki Kap',X+S*0.1,Y+S*0.9)}}
+function bar(X,Y,W,frac,h){x.fillStyle=LINE;rr(X,Y,W,h,h/2);x.fill();x.fillStyle=AMB;rr(X,Y,Math.max(h,W*frac),h,h/2);x.fill();x.fillStyle=INK;x.beginPath();x.arc(X+W*frac,Y+h/2,h*1.6,0,7);x.fill()}
+function pauseIcon(cx,cy,R){x.fillStyle=AMB;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle=BG;const w=R*0.22,h=R*0.8;x.fillRect(cx-w*1.6,cy-h/2,w,h);x.fillRect(cx+w*0.6,cy-h/2,w,h)}
+function mini(t){ // ekranın altında çalan bölüm çubuğu
+ const a=cl((t-0.6)/0.8)*(1-cl((t-35.2)/0.6));if(a<=0)return;x.globalAlpha=a;
+ const X=100,Y=1250,W=820,H=210;x.fillStyle='#1d1a15';rr(X,Y,W,H,28);x.fill();x.strokeStyle=LINE;x.lineWidth=2;rr(X,Y,W,H,28);x.stroke();
+ cover(X+28,Y+28,124,false);
+ x.fillStyle=INK;x.font='500 46px G';x.fillText('Tankın Altındaki Kap',X+182,Y+82);
+ x.fillStyle=MUT;x.font='38px G';x.fillText('Târihten Köpekler · Bölüm 13',X+182,Y+132);
+ pauseIcon(X+W-74,Y+86,40);
+ bar(X+182,Y+170,W-182-40,cl(t/TOT),6);x.globalAlpha=1}
+function share(t){ // paylaşım ekranı benzeri büyük kart
+ const a=cl((t-TITLE[0])/0.8)*(1-cl((t-(TITLE[1]-0.6))/0.6));if(a<=0)return;const u=ease((t-TITLE[0])/1.0);
+ x.globalAlpha=a;const X=120,W=840,Y=280+(1-u)*30,S=620,H=1090;
+ x.fillStyle='#1d1a15';rr(X,Y,W,H,44);x.fill();x.strokeStyle=LINE;x.lineWidth=2;rr(X,Y,W,H,44);x.stroke();
+ cover(X+(W-S)/2,Y+60,S,true);const L2=X+(W-S)/2,R2=L2+S;
+ x.fillStyle=AMB;x.font='54px G';x.fillText('Târihten Köpekler',L2,Y+S+140);
+ x.fillStyle=MUT;x.font='42px G';x.fillText('Bölüm 13 · Dinleniyor',L2,Y+S+196);
+ const fr=(t-TITLE[0]+36)/TOT;bar(L2,Y+S+238,S,fr,8);
+ x.fillStyle=MUT;x.font='34px G';x.fillText(fmt(fr*TOT),L2,Y+S+296);const tt='8:14';x.fillText(tt,R2-x.measureText(tt).width,Y+S+296);
+ const cy=Y+S+380;pauseIcon(540,cy,62);x.fillStyle=MUT;x.font='42px G';let w=x.measureText('−15').width;x.fillText('−15',540-170-w/2,cy+14);w=x.measureText('+15').width;x.fillText('+15',540+170-w/2,cy+14);
+ x.globalAlpha=1}
+function logo(cx,y,size,a){ // Tarihten Köpekler logotype
+ x.globalAlpha=a;x.font=`600 ${size}px G`;const w1=x.measureText('Tarihten ').width,w2=x.measureText('Köpekler').width;const X=cx-(w1+w2)/2;
+ x.fillStyle=INK;x.fillText('Tarihten ',X,y);x.fillStyle=AMB;x.fillText('Köpekler',X+w1,y);x.globalAlpha=1}
+function closing(t){const a=cl((t-CTA[0])/0.9)*(1-cl((t-(END-1.6))/1.6));if(a<=0)return;
+ // site işareti: kare içinde T
+ const S=150,X=540-S/2,Y=520;x.globalAlpha=a;x.fillStyle='#1d1a15';rr(X,Y,S,S,30);x.fill();x.strokeStyle=LINE;x.lineWidth=2;rr(X,Y,S,S,30);x.stroke();
+ x.fillStyle=AMB;x.font=`italic 500 ${S*0.62}px G`;const tw=x.measureText('T').width;x.fillText('T',540-tw/2,Y+S*0.72);x.globalAlpha=1;
+ logo(540,820,96,a);
+ x.globalAlpha=a;x.fillStyle=AMB;x.fillRect(500,880,80,2);x.globalAlpha=1;
+ center('Kulaklığınızı takın,',76,1030,INK,a*ease((t-CTA[0]-0.5)/1),'');
+ center('kazıya katılın.',76,1124,INK,a*ease((t-CTA[0]-0.5)/1),'');
+ center('Dinlemek için',46,1270,MUT,a*ease((t-CTA[0]-1.1)/1),'italic');
+ center('mehmetcihatkeles.com',54,1345,AMB,a*ease((t-CTA[0]-1.1)/1),'');}
+window.draw=function(t){x.fillStyle=BG;x.fillRect(0,0,1080,1920);
+ // hafif sıcak ışık
+ const g=x.createRadialGradient(540,960,100,540,960,1100);g.addColorStop(0,'rgba(60,44,28,.35)');g.addColorStop(1,'rgba(20,18,15,0)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ if(t<TITLE[0]+0.5)depth(t);
+ ORDER.forEach(k=>drawScreen(k,t));mini(t);share(t);closing(t);
+ return cv.toDataURL('image/jpeg',0.9)};
+window.ready=document.fonts.load('64px G','ğüşıİÇÖ').then(()=>document.fonts.load('500 64px G','ğüşı')).then(()=>document.fonts.load('italic 64px G','ğüşı')).then(()=>document.fonts.load('600 64px G','ğüşıÖ')).then(()=>document.fonts.load('italic 500 64px G','T')).then(()=>true);
+</script></body></html>
