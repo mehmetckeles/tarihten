@@ -620,6 +620,14 @@ body.gun footer a{color:#8a5a22}
 @keyframes erAc{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .eras button i.hep{background:conic-gradient(#544739,#6a3a2a,#2e4a40,#2d3a51,#6b5126,#544739)}
 .chips button.secili{background:var(--amber);border-color:var(--amber);color:#1b1408}
+.eras.acik{flex-direction:column;align-items:flex-start;gap:12px}
+.eras .erb{display:flex;flex-wrap:wrap;gap:8px}
+.eras button.sec{background:rgba(242,182,85,.16);border-color:var(--amber);color:#fff6e6}
+.eras button.sec i{box-shadow:0 0 0 2px var(--amber)}
+.eras .basla{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px 0 8px;border-radius:999px;border:0;background:var(--amber);color:#1b1408;font-family:var(--sans);font-size:15.5px;font-weight:600;cursor:pointer;transition:opacity .25s,transform .25s}
+.eras .basla i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(27,20,8,.15)}
+.eras .basla svg{width:12px;height:12px}
+.eras .basla:disabled{opacity:.28;cursor:default;transform:none}
 /* düzeltmeler */
 .heroBtn .cov i{all:unset;display:grid;place-items:center;width:auto;height:auto;background:none;box-shadow:none}
 .heroBtn .cov .pl svg{width:16px;height:16px}
@@ -1063,21 +1071,29 @@ if(BAS){
  au.addEventListener('pause',()=>{heroDraw();renderSess()});
  au.addEventListener('ended',()=>{if(sess&&sess.pick.includes(sessCur)&&!sess.ok.includes(sessCur))sess.ok.push(sessCur);heroDraw();renderSess()});
  au.addEventListener('timeupdate',()=>{const now=Date.now();if(now-lastT<1000)return;lastT=now;if(sess)renderSess();if(H&&H.n===curN&&!au.paused){const pr=HB.querySelector('.prog span');if(pr)pr.style.width=Math.round(au.currentTime/(au.duration||1)*100)+'%'}});
- function buildPlan(min,Y){const lim=min*60;let sum=0;const pick=[];
-  const pool=Y?Y.eps.map(byN).filter(e=>e&&e.src):READY.slice();
-  const skip=[curN,pos&&pos.n];const fresh=pool.filter(e=>!done.includes(e.n)&&!skip.includes(e.n)).sort((a,b)=>b.n-a.n);
-  for(const e of (fresh.length?fresh:pool.filter(e=>!skip.includes(e.n)))){const d=secs(e.len);if(sum+d<=lim+180){pick.push(e.n);sum+=d}}
-  if(!pick.length){const e=fresh[0]||pool[0]||byN(LATEST);pick.push(e.n);sum=secs(e.len)}
+ /* seçilen çağlardan (en fazla üç), süreye sığan, önce dinlenmemişlerden; çağlar sırayla karışır */
+ function buildPlan(min,Ys){const lim=min*60;let sum=0;const pick=[];const skip=[curN,pos&&pos.n];
+  const groups=(Ys&&Ys.length?Ys:[null]).map(Y=>{const pool=(Y?Y.eps.map(byN):READY).filter(e=>e&&e.src&&!skip.includes(e.n));const f=pool.filter(e=>!done.includes(e.n)).sort((a,b)=>b.n-a.n);return f.length?f:pool});
+  let k=0,tries=0;while(tries<40){const g=groups[k%groups.length];const e=g.find(x=>!pick.includes(x.n)&&sum+secs(x.len)<=lim+180);if(e){pick.push(e.n);sum+=secs(e.len);tries=0}else tries++;k++;if(groups.every(g=>!g.some(x=>!pick.includes(x.n)&&sum+secs(x.len)<=lim+180)))break}
+  if(!pick.length){const e=groups.flat()[0]||byN(LATEST);pick.push(e.n);sum=secs(e.len)}
   return{pick,sum}}
  function startSess(pick,lab){if(!pick.length)return;sess={pick:pick.slice(),ok:[],min:lab,lab};prep.classList.remove('sess');disarm();const first=pick[0],rest=pick.slice(1);queue=rest.concat(queue.filter(n=>!pick.includes(n)));saveQ();load(first,true,0);heroDraw()}
- /* süre seçilince, dokunulan yerde "nereden?" seçenekleri açılır */
- const erasEl=document.getElementById('eras');let secM=null;
- erasEl.innerHTML=`<button data-e="*"><i aria-hidden="true" class="hep"></i>Fark etmez</button>`+LAYERS.map(Y=>`<button data-e="${Y.k}" style="--c:${Y.c}"><i aria-hidden="true"></i>${esc(Y.name)}</button>`).join('');
- const kapat=()=>{secM=null;erasEl.classList.remove('acik');chipEls.forEach(c=>c.classList.remove('secili'))};
+ /* süre seçilince dokunulan yerde "nereden?" açılır; en fazla üç seçim, ses ancak onayla başlar */
+ const erasEl=document.getElementById('eras');let secM=null,secE=[];
+ erasEl.innerHTML=`<div class="erb"><button data-e="*"><i aria-hidden="true" class="hep"></i>Fark etmez</button>`+LAYERS.map(Y=>`<button data-e="${Y.k}" style="--c:${Y.c}"><i aria-hidden="true"></i>${esc(Y.name)}</button>`).join('')+`</div><button class="basla" disabled><i>${PLAY}</i>Başlayalım</button>`;
+ const basla=erasEl.querySelector('.basla');
+ const ciz=()=>{erasEl.querySelectorAll('button[data-e]').forEach(b=>b.classList.toggle('sec',secE.includes(b.dataset.e)));basla.disabled=!secE.length};
+ const kapat=()=>{secM=null;secE=[];ciz();erasEl.classList.remove('acik');chipEls.forEach(c=>c.classList.remove('secili'))};
  chipEls.forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.m;if(secM===m){kapat();return}
-  secM=m;chipEls.forEach(c=>c.classList.toggle('secili',c===b));erasEl.classList.remove('acik');void erasEl.offsetWidth;erasEl.classList.add('acik')}));
- erasEl.addEventListener('click',ev=>{const b=ev.target.closest('button[data-e]');if(!b||!secM)return;const Y=b.dataset.e==='*'?null:LAYERS.find(y=>y.k===b.dataset.e);
-  const m=secM;kapat();startSess(buildPlan(m,Y).pick,m+' dk'+(Y?' · '+Y.name:''))});
+  const ilk=secM===null;secM=m;chipEls.forEach(c=>c.classList.toggle('secili',c===b));if(ilk){secE=[];ciz();erasEl.classList.remove('acik');void erasEl.offsetWidth;erasEl.classList.add('acik')}}));
+ erasEl.addEventListener('click',ev=>{
+  if(ev.target.closest('.basla')){if(!secM||!secE.length)return;const Ys=secE.includes('*')?null:secE.map(k=>LAYERS.find(y=>y.k===k));const m=secM;
+   const lab=m+' dk'+(Ys?' · '+Ys.map(y=>y.name).join(', '):'');kapat();startSess(buildPlan(m,Ys).pick,lab);return}
+  const b=ev.target.closest('button[data-e]');if(!b||!secM)return;const k=b.dataset.e;
+  if(k==='*'){secE=secE.includes('*')?[]:['*']}
+  else if(secE.includes(k)){secE=secE.filter(x=>x!==k)}
+  else{secE=secE.filter(x=>x!=='*');if(secE.length>=3){b.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:260});return}secE.push(k)}
+  ciz()});
  shuf.addEventListener('click',()=>{
   disarm();const u=unheard().filter(e=>e.n!==curN);const pool2=u.length?u:READY.filter(e=>e.n!==curN);const e=pool2[Math.floor(Math.random()*pool2.length)];load(e.n,true,0);toast('Senin için seçtim: '+e.t);
  });
