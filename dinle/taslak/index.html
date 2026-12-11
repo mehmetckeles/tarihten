@@ -426,6 +426,37 @@ body.npopen{overflow:hidden}
 .cov.art b{text-shadow:0 0 3px rgba(0,0,0,.9),0 1px 10px rgba(0,0,0,.85)}
 .cov.art .bt{text-shadow:0 2px 12px rgba(0,0,0,.85)}
 .cov.art em{color:rgba(246,238,224,.92);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+/* ── TASLAK: kazı mekanizması ── */
+.layer.buried{display:none}
+.layer.rise{animation:rise .75s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{clip-path:inset(0 0 100% 0);opacity:.2;transform:translateY(-6px)}to{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+.dig{position:relative;height:132px;margin:-10px 0 10px;border-radius:2px 2px 14px 14px;overflow:hidden;
+ background:linear-gradient(180deg,#3d3226 0%,#2c241b 38%,color-mix(in srgb,var(--c,#3a3026) 38%,#17130e) 100%);
+ border:0;box-shadow:inset 0 10px 18px -12px rgba(0,0,0,.8)}
+.dig::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+ background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 1.5px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.3) 0 2px,transparent 2.5px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.04) 0 1px,transparent 1.5px),radial-gradient(circle at 85% 20%,rgba(0,0,0,.25) 0 3px,transparent 3.5px);
+ background-size:53px 37px,71px 43px,29px 23px,97px 61px}
+.dig .cr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dig .cr path{fill:none;stroke:#120e0a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset .45s ease-out}
+.dig.h1 .cr .a{stroke-dashoffset:0}
+.dig.h2 .cr path{stroke-dashoffset:0}
+.dig .glow{position:absolute;left:50%;bottom:-40px;width:70%;height:80px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(214,166,94,.0),transparent);transition:background .4s}
+.dig.h1 .glow{background:radial-gradient(closest-side,rgba(214,166,94,.18),transparent)}
+.dig.h2 .glow{background:radial-gradient(closest-side,rgba(214,166,94,.35),transparent)}
+.spade{all:unset;cursor:pointer;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 14px;border-radius:999px;
+ background:rgba(20,16,12,.55);border:1px solid rgba(214,166,94,.55);color:var(--amber);font-size:17px;font-family:inherit;box-shadow:0 8px 20px -10px rgba(0,0,0,.9);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.spade svg{width:26px;height:26px}
+.spade:active{transform:translate(-50%,-50%) scale(.95)}
+.spade:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.dig.shake{animation:shk .32s}
+@keyframes shk{0%,100%{transform:none}20%{transform:translate(-2px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-1px,1px)}80%{transform:translate(1px,0)}}
+.dig.shake .spade svg{animation:dg .32s}
+@keyframes dg{0%{transform:none}40%{transform:rotate(-22deg) translateY(3px)}100%{transform:none}}
+.crumb{position:absolute;z-index:1;width:6px;height:5px;border-radius:2px;background:#5a4936;pointer-events:none;animation:fly .7s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.dig.out{animation:sink .45s ease-in forwards}
+@keyframes sink{to{opacity:0;transform:scaleY(.6)}}
+@media (prefers-reduced-motion:reduce){.layer.rise,.dig.shake,.dig.shake .spade svg,.crumb,.dig.out{animation:none}}
 /* düzeltmeler */
 .heroBtn .cov i{all:unset;display:grid;place-items:center;width:auto;height:auto;background:none;box-shadow:none}
 .heroBtn .cov .pl svg{width:16px;height:16px}
@@ -470,7 +501,7 @@ body.npopen{overflow:hidden}
  </section>
 
  <section class="block">
-  <p class="kicker">Bu hafta arşivden</p>
+  <p class="kicker">Yüzeye son çıkanlar</p>
   <p class="hint">Bir kapağa basılı tutun, bölümün başını dinleyin.</p>
   <div class="picks" id="picks"></div>
  </section>
@@ -482,7 +513,7 @@ body.npopen{overflow:hidden}
    <span class="now">yüzey · bugün</span>
   </div>
   <div class="section strata" id="kesit"></div>
-  <p class="bottom">Kazı sürüyor. Yeni katmanlar açıldıkça burada.</p>
+  <p class="bottom" id="dipYazi" hidden>Kazı sürüyor. Yeni katmanlar açıldıkça burada.</p>
  </section>
 
  <footer>
@@ -583,7 +614,7 @@ const HEROGUESS=SHARED||(_p&&_p.t>20&&!done.includes(_p.n)?_p.n:(_q[0]||(READY.f
 const pool=READY.filter(e=>e.n!==LATEST&&e.n!==HEROGUESS);
 const wk=Math.floor((Date.now()/864e5+3)/7);
 const picks=[0,1,2].map(i=>pool[(wk*3+i)%pool.length]);
-document.getElementById('picks').innerHTML=pool.slice().sort((a,b)=>((a.n*7+wk)%13)-((b.n*7+wk)%13)).slice(0,6).map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><button class="cv play" data-n="${e.n}" aria-label="${esc(e.t)} dinle"><span hidden>Dinle</span>${cov(e,{pl:1})}</button><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} · ${e.len}${lft(e.n)}</span><span class="ib q2wrap">${iconAdd(e.n,'q2')}</span></div>`).join('');
+document.getElementById('picks').innerHTML=READY.filter(e=>e.n!==LATEST).sort((a,b)=>b.n-a.n).slice(0,6).map(e=>`<div class="pick" id="k${e.n}" data-n="${e.n}"><button class="cv play" data-n="${e.n}" aria-label="${esc(e.t)} dinle"><span hidden>Dinle</span>${cov(e,{pl:1})}</button><span class="t">${esc(e.t)}</span><span class="p">${esc(e.p)} · ${e.len}${lft(e.n)}</span><span class="ib q2wrap">${iconAdd(e.n,'q2')}</span></div>`).join('');
 /* kesit */
 const kesit=document.getElementById('kesit');
 kesit.innerHTML=LAYERS.map(Y=>{const es=Y.eps.map(byN);return `<div class="layer${es.some(e=>e.src)?' ready':''}" id="y${Y.k}" style="--c:${Y.c}">
@@ -598,6 +629,46 @@ kesit.innerHTML=LAYERS.map(Y=>{const es=Y.eps.map(byN);return `<div class="layer
  <p class="d"><span class="pl2">${esc(e.p)}</span>${esc(e.d)}</p>
  </div>`).join('')}</div>
 </div>`}).join('');
+/* kazı: katmanlar toprağın altında; kazdıkça bir katman açılır */
+(()=>{
+ const SPADE='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M17.5 3.5l5 5M20 6l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12.6 11.2l2.2 2.2c.6.6.6 1.6 0 2.2l-4.4 4.4c-1.6 1.6-4.4 1.9-6.2 1.2-.7-1.8-.4-4.6 1.2-6.2l4.4-4.4c.6-.6 1.6-.6 2.2 0z" fill="currentColor" opacity=".9"/></svg>';
+ const els=[...kesit.querySelectorAll('.layer')],dip=document.getElementById('dipYazi');
+ let depth=Math.max(0,Math.min(+store.get('depth',0)||0,els.length)),hits=0;
+ els.forEach((el,i)=>el.classList.toggle('buried',i>=depth));
+ const dig=document.createElement('div');dig.className='dig';
+ dig.innerHTML=`<svg class="cr" viewBox="0 0 320 132" preserveAspectRatio="none"><path class="a" d="M150 4 L144 30 L156 48 L146 70"/><path class="a" d="M40 10 L58 34 L52 52"/><path d="M146 70 L132 92 L140 118 L130 130"/><path d="M156 48 L182 62 L196 90 L214 104"/><path d="M58 34 L84 40 L98 66"/><path d="M262 8 L250 34 L268 58 L258 84"/></svg><span class="glow"></span><button class="spade" type="button">${SPADE}<span>Kaz</span></button>`;
+ const btn=dig.querySelector('.spade');
+ function place(){
+  if(depth>=els.length){dig.remove();dip.hidden=false;return}
+  dig.style.setProperty('--c',LAYERS[depth].c);
+  btn.setAttribute('aria-label','Kaz: '+LAYERS[depth].name+' katmanına in');
+  els[depth].parentNode.insertBefore(dig,els[depth]);
+ }
+ place();
+ function crumbs(){const r=btn.getBoundingClientRect(),d=dig.getBoundingClientRect();
+  for(let i=0;i<9;i++){const c=document.createElement('span');c.className='crumb';
+   c.style.left=(r.left-d.left+r.width*(.25+Math.random()*.5))+'px';c.style.top=(r.top-d.top+r.height*.6)+'px';
+   c.style.setProperty('--dx',(Math.random()*120-60)+'px');c.style.setProperty('--dy',(-30-Math.random()*50)+'px');c.style.setProperty('--r',(Math.random()*300-150)+'deg');
+   c.style.background=['#5a4936','#3d3226','#6b5a40','#2c241b'][i%4];dig.appendChild(c);setTimeout(()=>c.remove(),750)}}
+ btn.addEventListener('click',ev=>{
+  ev.stopPropagation();
+  hits++;try{navigator.vibrate&&navigator.vibrate(hits<2?18:[20,40,30])}catch(_){}
+  dig.classList.remove('shake');void dig.offsetWidth;dig.classList.add('shake');crumbs();
+  dig.classList.toggle('h1',hits===1);dig.classList.toggle('h2',hits>=2);
+  if(hits<2)return;
+  btn.disabled=true;
+  setTimeout(()=>{dig.classList.add('out');
+   setTimeout(()=>{const L=els[depth];
+    L.classList.remove('buried');L.classList.add('open','rise');
+    const b=L.querySelector('.band');b.setAttribute('aria-expanded','true');b.querySelector('.tl2').textContent='Kapat';
+    setTimeout(()=>L.classList.remove('rise'),800);
+    depth++;store.set('depth',depth);hits=0;
+    dig.classList.remove('out','h1','h2','shake');btn.disabled=false;
+    dig.remove();if(depth<els.length){els[depth].parentNode.insertBefore(dig,els[depth]);dig.style.setProperty('--c',LAYERS[depth].c);btn.setAttribute('aria-label','Kaz: '+LAYERS[depth].name+' katmanına in')}else dip.hidden=false;
+    if(typeof marks==='function')marks();
+   },420)},260);
+ });
+})();
 
 document.body.addEventListener('click',ev=>{
  const pb=ev.target.closest('.play,.mini');
