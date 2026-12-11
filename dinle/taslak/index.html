@@ -570,7 +570,7 @@ html,body{overflow-x:clip;overflow-anchor:none}
 .sky .yurur{position:absolute;left:50%;bottom:34vh;width:min(96vw,580px);transform:translateX(-50%);mix-blend-mode:multiply;opacity:0;transition:opacity 2.4s .3s}
 .sky p{position:absolute;left:0;right:0;bottom:24vh;margin:0;text-align:center;font-style:italic;font-size:clamp(20px,5.6vw,26px);color:#6b4d2c;opacity:0;transition:opacity 2s 1.2s}
 .sky.on .yurur{opacity:.92}
-.sky .gunes{position:absolute;left:50%;bottom:calc(34vh + min(96vw,580px)*.23 + 9vh);width:min(52vw,250px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+.sky .gunes{position:absolute;left:50%;bottom:calc(34vh + min(96vw,580px)*.265 + 9vh);width:min(52vw,250px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
  background:radial-gradient(closest-side,rgba(255,250,232,.75),rgba(255,240,200,.35) 45%,rgba(255,236,190,0) 100%);filter:blur(2px);opacity:0;transition:opacity 3.2s .2s;pointer-events:none}
 .sky.on .gunes{opacity:.55}
 .sky.on p{opacity:1}
@@ -786,7 +786,7 @@ kesit.addEventListener('click',findTap);
  const ARA=[0,78,62,50,40];
  const ara=i=>{const d=document.createElement('div');d.className='ara';d.style.height=ARA[i]+'vh';return d};
  for(let i=1;i<Math.min(depth,N);i++)els[i].before(ara(i));
- const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<span class="gunes" aria-hidden="true"></span><img class="yurur" src="${KDIR}k-aile.png" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
+ const sky=document.createElement('div');sky.className='sky';sky.innerHTML=`<span class="gunes" aria-hidden="true"></span><img class="yurur" src="${KDIR}k-aile.png?v=2" alt="" loading="lazy"><p>Her şey burada başladı.</p>`;
  /* yardımcılar */
  const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
  const at=(host,ev)=>{const r=host.getBoundingClientRect();return[(ev&&ev.clientX!=null?ev.clientX:r.left+r.width/2)-r.left,(ev&&ev.clientY!=null?ev.clientY:r.top+r.height/2)-r.top]};
