@@ -7,3 +7,8 @@ Bölüm 13 "Tankın Altındaki Kap" için kuruldu (13 Aralık 2026). Fragman kal
 - ses.py: hangi cümlelerin alınacağı SAH listesinde; zaman.json'u ve ses.wav'ı üretir.
 - sahne.html: RAW (ekranlar ve cümle zamanları), kapak olarak sitedeki gravür (kapak.jpg).
 - `python3 render.py still 44,80` kontrol kareleri, `python3 render.py video <süre>`.
+
+## Bölüm 13 malzemeleri (uretim/reels/13)
+- ses.mp3: 2:33'lük ses (bölümün kendi kayıtlarından seçilmiş cümleler + ortam sesi; 2:21'den sonra kapanış müziği), -14 LUFS.
+- zaman.json: her cümlenin Reels içindeki başlangıç/bitiş saniyesi (soğuk açılış 2.4–33.25 arası, sahne.html'deki RAW'da).
+- reels-13.mp4: podcast fragman diliyle yapılmış ilk sürüm (Instagram'daki Tarihten Köpekler serisinin görsel dili DEĞİL — seri formatıyla yeniden giydirilecek).
