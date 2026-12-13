@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarihten Köpekler stüdyosu</title>
+<meta name="claude:search" content="Bir sesli anlatı podcast'inin çalışma merkezi olarak kullanılan, gece tonlarında bir uygulama. Onay bekleyen işler, not bırakma kutusu, aday hikâyeler için seç, belki, geç düğmeleri, bölümlerin üretim aşamaları, tarihli kararlar ve geliştirme fikirleri için oylama içerir. Bir yapımcı panosu ya da proje masası gibi çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400&display=swap">
+<style>
+/* VOICE everyday work, calm, a producer's desk at night
+   IDEA the dig's field desk: a lamp-lit table of cards the producer signs off on
+   PICTURE the "Masa": waiting cards as the large live object of the first screen
+   COLOUR night ground #161410, parchment ink, amber = action, sage = done, layer minerals as stripes
+   TYPE EB Garamond for titles and story names, system sans for controls and labels
+   LAYOUT tabs on one line, one column of cards; two columns above 900px on the Masa */
+:root{color-scheme:dark;--bg:#161410;--card:#211c17;--card2:#2a231b;--ink:#f3e5cf;--soft:#e2d6c1;--muted:#b9a891;--line:rgba(243,229,207,.13);--amber:#f2b655;--sage:#a9c193;--rose:#e39a86;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"EB Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);overflow-x:clip}
+button,textarea,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:22px max(5vw,16px) 0;max-width:1100px;margin:0 auto}
+.mark{font-family:var(--serif);font-style:italic;color:var(--amber);font-size:18px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:2px 0 4px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.tabs button[aria-current=page]{background:var(--amber);border-color:var(--amber);color:#1b1408;font-weight:600}
+.tabs b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--sage);color:#14180f;font-size:12px;display:grid;place-items:center}
+.tabs b:empty{display:none}
+.conn{font-size:13px;color:var(--muted);margin:10px 0 0}
+.conn.bad{color:var(--rose)}
+</style>
+<header class="top">
+ <div class="mark">Tarihten Köpekler</div>
+ <h1>Podcast stüdyosu</h1>
+ <p class="sub">Onaylar, notlar, hikâyeler ve kararlar tek masada. Dokunduğun her şey kaydedilir; Claude da buradan okur.</p>
+ <nav class="tabs" id="tabs" aria-label="Bölümler">
+  <button data-v="masa">Masa <b id="cMasa"></b></button>
+  <button data-v="hikayeler">Hikâyeler <b id="cHik"></b></button>
+  <button data-v="bolumler">Bölümler</button>
+  <button data-v="kararlar">Kararlar</button>
+  <button data-v="gelistirme">Geliştirme</button>
+ </nav>
+ <p class="conn" id="conn">Bağlanıyor…</p>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px max(5vw,16px) 60px}
+.view{display:none}
+.view.on{display:block}
+h2{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.1;margin:8px 0 12px}
+.grid2{display:grid;gap:26px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card.wait{border-color:rgba(242,182,85,.5);background:linear-gradient(90deg,rgba(242,182,85,.12),rgba(242,182,85,.02) 70%),var(--card)}
+.card.ok{opacity:.78}
+.k{font-size:13px;color:var(--muted)}
+.t{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.2;margin:2px 0 6px;color:#fff6e6}
+.b{color:var(--soft);margin:0 0 12px;white-space:pre-wrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:15px}
+.btn.go{background:var(--amber);border-color:var(--amber);color:#1b1408;font-weight:600}
+.btn.ok{background:var(--sage);border-color:var(--sage);color:#14180f;font-weight:600}
+.btn:focus-visible,.seg button:focus-visible,.tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+textarea{width:100%;min-height:84px;resize:vertical;background:#15110d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.45}
+textarea:focus{outline:2px solid var(--amber);outline-offset:0}
+.reply{margin-top:10px;padding:10px 12px;border-left:3px solid var(--sage);background:rgba(169,193,147,.08);border-radius:0 8px 8px 0;font-size:15px}
+.empty{color:var(--muted);font-style:italic;font-family:var(--serif);font-size:18px;margin:6px 0 18px}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(243,229,207,.1);color:var(--soft)}
+.chip.sage{background:rgba(169,193,147,.2);color:var(--sage)}
+.chip.amber{background:rgba(242,182,85,.2);color:var(--amber)}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.who{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(242,182,85,.18);color:var(--amber)}
+.who.c{background:rgba(169,193,147,.2);color:var(--sage)}
+.note p{margin:0;white-space:pre-wrap}
+.note small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.mic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;color:var(--amber)}
+.mic svg{width:18px;height:18px}
+.mic.live{background:var(--rose);border-color:var(--rose);color:#1b1408}
+.partial{color:var(--muted);font-style:italic;font-size:14px;min-height:1em;margin:6px 0 0}
+</style>
+<main>
+<section class="view" id="v-masa">
+ <div class="grid2">
+  <div>
+   <h2>Senden bekleyenler</h2>
+   <div id="tasks"></div>
+  </div>
+  <div>
+   <h2>Not bırak</h2>
+   <div class="card">
+    <textarea id="noteIn" placeholder="Aklına geleni yaz ya da mikrofona söyle…"></textarea>
+    <p class="partial" id="partial"></p>
+    <div class="row" style="margin-top:8px">
+     <button class="btn go" id="noteSend">Bırak</button>
+     <button class="mic" id="mic" hidden aria-label="Sesle not"><svg viewBox="0 0 18 18"><rect x="6" y="1.5" width="6" height="10" rx="3" fill="currentColor"/><path d="M3.5 8.5a5.5 5.5 0 0 0 11 0M9 14v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+   </div>
+   <div id="notes"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.story{position:relative;padding-left:22px}
+.story::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:14px 0 0 14px;background:var(--lc,#544739)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{min-height:42px;padding:0 16px;border:0;background:none;cursor:pointer;font-size:15px;color:var(--soft)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on[data-s=secildi],.seg button.on[data-s=dene]{background:var(--sage);color:#14180f;font-weight:600}
+.seg button.on[data-s=belki],.seg button.on[data-s=sonra]{background:var(--amber);color:#1b1408;font-weight:600}
+.seg button.on[data-s=gecildi],.seg button.on[data-s=hayir]{background:rgba(227,154,134,.25);color:var(--rose);font-weight:600}
+.nf{margin-top:12px}
+.nf textarea{min-height:56px}
+.saved{font-size:13px;color:var(--sage);margin-left:4px}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+</style>
+<section class="view" id="v-hikayeler">
+ <h2>Hikâye havuzu</h2>
+ <div class="filt" id="sfilt"></div>
+ <div id="stories"></div>
+</section>
+
+<style>
+.ep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ep .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-size:14px;color:var(--muted)}
+.ep .t{font-size:19px;margin:0}
+.steps{display:flex;gap:4px;margin-top:6px}
+.steps i{display:block;width:22px;height:5px;border-radius:3px;background:rgba(243,229,207,.14)}
+.steps i.on{background:var(--amber)}
+.len{font-size:14px;color:var(--muted);white-space:nowrap}
+</style>
+<section class="view" id="v-bolumler">
+ <h2>Üretimde</h2>
+ <div id="epsWork"></div>
+ <h2 style="margin-top:26px">Yayında</h2>
+ <div id="epsLive"></div>
+</section>
+
+<style>
+.dgroup h3{font-family:var(--serif);font-weight:600;font-size:20px;margin:18px 0 6px;color:var(--amber)}
+.dgroup ul{margin:0;padding-left:20px}
+.dgroup li{margin:6px 0;color:var(--soft)}
+</style>
+<section class="view" id="v-kararlar">
+ <h2>Kararlar günlüğü</h2>
+ <div class="card">
+  <textarea id="decIn" placeholder="Yeni bir karar yaz…" style="min-height:60px"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn go" id="decSend">Karara ekle</button></div>
+ </div>
+ <div id="decs"></div>
+</section>
+
+<section class="view" id="v-gelistirme">
+ <h2>Podcast'i geliştirme</h2>
+ <p class="b" style="max-width:60ch">Her fikre bir oy ver: denemek istediklerin önce sınanır, iki farklı hâliyle dinletilir.</p>
+ <div id="ideas"></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const S={tasks:[],stories:[],notes:[],decisions:[],ideas:[],episodes:[]};
+let db=null,filter='hepsi';
+const LC={yakin:'#544739',yeni:'#6a3a2a',orta:'#2e4a40',efsane:'#2d3a51',once:'#6b5126',antik:'#5b4a6b'};
+const when=t=>{if(!t)return'';const d=new Date(t);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};
+
+/* görünümler */
+const views=['masa','hikayeler','bolumler','kararlar','gelistirme'];
+function show(v){if(!views.includes(v))v='masa';views.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(location.hash!=='#'+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* çizim */
+function rTasks(){
+ const w=S.tasks.filter(t=>t.status==='bekliyor').sort((a,b)=>(a.order||0)-(b.order||0));
+ const d=S.tasks.filter(t=>t.status!=='bekliyor').sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,6);
+ $('cMasa').textContent=w.length||'';
+ $('tasks').innerHTML=(w.length?'':'<p class="empty">Şu an senden beklenen bir şey yok.</p>')+w.concat(d).map(t=>`
+ <div class="card ${t.status==='bekliyor'?'wait':'ok'}" data-id="${esc(t.id)}">
+  <div class="k">${t.status==='bekliyor'?'Onay bekliyor':t.status==='onaylandi'?'<span class="chip sage">Onaylandı</span>':'<span class="chip amber">Değişiklik istendi</span>'}</div>
+  <div class="t">${esc(t.title)}</div>
+  ${t.body?`<p class="b">${esc(t.body)}</p>`:''}
+  ${t.status==='bekliyor'?`<div class="row"><button class="btn ok" data-a="onay">Onayla</button><button class="btn" data-a="degis">Değişiklik iste</button>${t.link&&/^https:\/\//.test(t.link)?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(t.link)}">Aç</a>`:''}</div>
+  <div class="nf" hidden><textarea placeholder="Ne değişsin?"></textarea><div class="row" style="margin-top:8px"><button class="btn go" data-a="gonder">Gönder</button></div></div>`:''}
+  ${t.reply?`<div class="reply">${esc(t.reply)}</div>`:''}
+ </div>`).join('');
+}
+function rNotes(){
+ const n=[...S.notes].sort((a,b)=>(b.at||0)-(a.at||0));
+ $('notes').innerHTML=n.length?n.map(x=>`<div class="note"><span class="who ${x.from==='claude'?'c':''}">${x.from==='claude'?'Claude':'Sen'}</span><div><p>${esc(x.text)}</p><small>${when(x.at)}${x.from!=='claude'?(x.seen?' · Claude gördü':' · henüz görülmedi'):''}</small></div>${x.from!=='claude'?`<button class="x" data-del="${esc(x.id)}" aria-label="Notu sil">×</button>`:'<span></span>'}</div>`).join(''):'<p class="empty">Henüz not yok.</p>';
+}
+const SLAB={bekliyor:'Karar bekliyor',secildi:'Seçildi',belki:'Belki',gecildi:'Geçildi',yaziliyor:'Yazılıyor',yayinda:'Yayında'};
+function rStories(){
+ const all=[...S.stories].sort((a,b)=>(a.n||0)-(b.n||0));
+ const wait=all.filter(s=>s.status==='bekliyor'&&s.summary).length;
+ $('cHik').textContent=wait||'';
+ const F=[['hepsi','Hepsi'],['bekliyor','Karar bekleyen'],['secildi','Seçilen'],['belki','Belki'],['gecildi','Geçilen']];
+ $('sfilt').innerHTML=F.map(([k,l])=>`<button class="btn ${filter===k?'go':''}" data-f="${k}">${l}</button>`).join('');
+ const list=all.filter(s=>filter==='hepsi'||s.status===filter);
+ $('stories').innerHTML=list.length?list.map(s=>`
+ <div class="card story" style="--lc:${LC[s.layer]||'#544739'}" data-id="${esc(s.id)}">
+  <div class="k">${esc(s.n)} · ${esc(s.where||'')}</div>
+  <div class="t">${esc(s.title)}</div>
+  ${s.summary?`<p class="b">${esc(s.summary)}</p>`:`<p class="b" style="color:var(--muted)">${esc(s.angle||'')} · Özeti sırası gelince yazılacak.</p>`}
+  ${['yaziliyor','yayinda'].includes(s.status)?`<span class="chip sage">${SLAB[s.status]}</span>`:`<div class="seg">${[['secildi','Seç'],['belki','Belki'],['gecildi','Geç']].map(([k,l])=>`<button data-s="${k}" class="${s.status===k?'on':''}">${l}</button>`).join('')}</div>`}
+  <div class="nf"><textarea placeholder="Bu hikâyeye not…">${esc(s.note||'')}</textarea><div class="row" style="margin-top:6px"><button class="btn" data-a="snote">Notu kaydet</button><span class="saved" hidden>Kaydedildi</span></div></div>
+ </div>`).join(''):'<p class="empty">Bu süzgeçte hikâye yok.</p>';
+}
+const STG=['Seçildi','Araştırma','Metin','Ses','Yayında'];
+function rEps(){
+ const e=[...S.episodes].sort((a,b)=>(b.n||0)-(a.n||0));
+ const work=e.filter(x=>x.stage<4),live=e.filter(x=>x.stage>=4);
+ $('epsWork').innerHTML=work.length?work.map(x=>`<div class="ep"><span class="n">${esc(x.n)}</span><div><div class="t">${esc(x.title)}</div><div class="k">${STG[x.stage]||''}</div><div class="steps">${STG.map((_,i)=>`<i class="${i<=x.stage?'on':''}"></i>`).join('')}</div></div><span class="len">${esc(x.len||'')}</span></div>`).join(''):'<p class="empty">Şu an üretimde bölüm yok. Seçtiğin hikâyeler buraya düşer.</p>';
+ $('epsLive').innerHTML=live.map(x=>`<div class="ep"><span class="n">${esc(x.n)}</span><div><div class="t">${esc(x.title)}</div><div class="k">${esc(x.era||'')}</div></div><span class="len">${esc(x.len||'')}</span></div>`).join('')||'<p class="empty">—</p>';
+}
+function rDecs(){
+ const g={};[...S.decisions].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.order||0)-(b.order||0)).forEach(d=>{(g[d.date]=g[d.date]||[]).push(d)});
+ $('decs').innerHTML=Object.keys(g).map(k=>`<div class="dgroup"><h3>${esc(new Date(k+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'}))}</h3><ul>${g[k].map(d=>`<li>${esc(d.text)}</li>`).join('')}</ul></div>`).join('')||'<p class="empty">Henüz karar yok.</p>';
+}
+function rIdeas(){
+ const l=[...S.ideas].sort((a,b)=>(a.order||0)-(b.order||0));
+ $('ideas').innerHTML=l.map(i=>`<div class="card" data-id="${esc(i.id)}"><div class="t">${esc(i.title)}</div><p class="b">${esc(i.body)}</p>${i.state?`<p class="k" style="margin:-4px 0 10px">${esc(i.state)}</p>`:''}<div class="seg">${[['dene','Dene'],['sonra','Sonra'],['hayir','Hayır']].map(([k,l])=>`<button data-s="${k}" class="${i.vote===k?'on':''}">${l}</button>`).join('')}</div><div class="nf"><textarea placeholder="Bu fikre not…">${esc(i.note||'')}</textarea><div class="row" style="margin-top:6px"><button class="btn" data-a="inote">Notu kaydet</button><span class="saved" hidden>Kaydedildi</span></div></div></div>`).join('')||'<p class="empty">Henüz fikir yok.</p>';
+}
+const R={tasks:rTasks,notes:rNotes,stories:rStories,episodes:rEps,decisions:rDecs,ideas:rIdeas};
+
+/* yazma */
+const upd=(c,id,v)=>db?db.collection(c).doc(id).update(v).catch(()=>{conn('Kaydedilemedi, yeniden dene.',1)}):null;
+function conn(t,bad){$('conn').textContent=t;$('conn').classList.toggle('bad',!!bad)}
+function flash(card){const s=card.querySelector('.saved');if(s){s.hidden=false;setTimeout(()=>s.hidden=true,1600)}}
+
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const c=b.closest('.card'),id=c.dataset.id;
+ if(b.dataset.a==='onay')upd('tasks',id,{status:'onaylandi',at:Date.now()});
+ if(b.dataset.a==='degis'){c.querySelector('.nf').hidden=false;c.querySelector('textarea').focus()}
+ if(b.dataset.a==='gonder'){const v=c.querySelector('textarea').value.trim();if(v)upd('tasks',id,{status:'degisiklik',reply:v,at:Date.now()})}});
+$('stories').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;const s=e.target.closest('.seg button');
+ if(s){const cur=S.stories.find(x=>x.id===id);upd('stories',id,{status:cur&&cur.status===s.dataset.s?'bekliyor':s.dataset.s,at:Date.now()})}
+ if(e.target.closest('[data-a=snote]')){upd('stories',id,{note:c.querySelector('textarea').value.trim(),at:Date.now()});flash(c)}});
+$('sfilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;rStories()}});
+$('ideas').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;const s=e.target.closest('.seg button');
+ if(s){const cur=S.ideas.find(x=>x.id===id);upd('ideas',id,{vote:cur&&cur.vote===s.dataset.s?'':s.dataset.s,at:Date.now()})}
+ if(e.target.closest('[data-a=inote]')){upd('ideas',id,{note:c.querySelector('textarea').value.trim(),at:Date.now()});flash(c)}});
+$('notes').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&db)db.collection('notes').doc(b.dataset.del).delete().catch(()=>{})});
+$('noteSend').addEventListener('click',()=>{const v=$('noteIn').value.trim();if(!v||!db)return;const id='n'+Date.now();db.collection('notes').doc(id).set({text:v,from:'mehmet',at:Date.now(),seen:false}).then(()=>{$('noteIn').value='';$('partial').textContent=''}).catch(()=>conn('Not kaydedilemedi, yeniden dene.',1))});
+$('decSend').addEventListener('click',()=>{const v=$('decIn').value.trim();if(!v||!db)return;const d=new Date(),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');db.collection('decisions').doc('d'+Date.now()).set({date:k,text:v,order:Date.now(),from:'mehmet'}).then(()=>$('decIn').value='').catch(()=>conn('Karar kaydedilemedi.',1))});
+
+/* bağlantı */
+Object.values(R).forEach(f=>f());
+const timer=setTimeout(()=>conn('Veriler gelmedi. Sayfayı sonra yeniden aç.',1),10000);
+window.claude&&window.claude.use&&window.claude.use('db').then(d=>{
+ db=d;if(!db){clearTimeout(timer);conn('Kayıt bu görünümde kullanılamıyor (oturum açık olmalı).',1);return}
+ Object.keys(R).forEach(c=>db.collection(c).onSnapshot(snap=>{clearTimeout(timer);conn('Kayıtlı · her değişiklik anında saklanıyor');S[c]=snap.docs.map(x=>Object.assign({id:x.id},x.data()));R[c]()},()=>conn('Bağlantı sorunu.',1)));
+}).catch(()=>conn('Bağlanamadı.',1));
+
+/* sesle not */
+window.claude&&window.claude.use&&window.claude.use('dictation').then(d=>{
+ if(!d)return;const mic=$('mic');mic.hidden=false;let live=false;
+ d.onPartial(({text})=>{$('partial').textContent=text||''});
+ d.onFinal(({text})=>{if(!text)return;const t=$('noteIn');t.value=(t.value?t.value.replace(/\s*$/,' '):'')+text;$('partial').textContent=''});
+ d.onState(({state})=>{live=state==='listening';mic.classList.toggle('live',live)});
+ mic.addEventListener('click',()=>{if(live){d.stop().catch(()=>{})}else{d.start().catch(err=>{if(String(err&&err.message||err).includes('not_granted'))mic.hidden=true})}});
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
